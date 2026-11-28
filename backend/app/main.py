@@ -1,8 +1,18 @@
 """面向多平台经营的电商商家智能数据分析系统 —— 后端服务入口。"""
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+import logging
 
-from app.routers import health
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from app.routers import chat, health, sessions
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
 
 
 def create_app() -> FastAPI:
@@ -19,7 +29,19 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # 统一错误格式：{"code": <http状态码>, "msg": <说明>}，与健康检查风格一致
+    @app.exception_handler(StarletteHTTPException)
+    async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+        return JSONResponse(status_code=exc.status_code, content={"code": exc.status_code, "msg": str(exc.detail)})
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_exception_handler(request: Request, exc: RequestValidationError):
+        return JSONResponse(status_code=400, content={"code": 400, "msg": "请求参数不合法"})
+
     app.include_router(health.router)
+    app.include_router(sessions.router)
+    app.include_router(chat.router)
     return app
 
 
