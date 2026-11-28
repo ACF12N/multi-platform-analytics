@@ -1,0 +1,126 @@
+"""智能问答编排：Agent 推理循环 + 事件流。
+
+流程：历史记忆 → LLM 生成 SQL(流式) → 工具内安全校验+只读执行(失败回喂重试)
+→ LLM 生成中文结论(逐 token 推送) →（S5 接入图表规格与落库）。
+产出事件：token / done / error。
+"""
+from __future__ import annotations
+
+import logging
+from typing import AsyncGenerator, Dict
+
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_openai import ChatOpenAI
+from starlette.concurrency import run_in_threadpool
+
+from app.agent.prompts import SYSTEM_PROMPT
+from app.agent.tools import QueryContext, build_tools
+from app.config import settings
+
+logger = logging.getLogger(__name__)
+
+
+def _build_llm() -> ChatOpenAI:
+    return ChatOpenAI(
+        model=settings.LLM_MODEL,
+        base_url=settings.LLM_BASE_URL,
+        api_key=settings.LLM_API_KEY,
+        temperature=settings.LLM_TEMPERATURE,
+        timeout=settings.LLM_TIMEOUT,
+    )
+
+
+async def chat_stream(
+    user_id: int, session_id: str, question: str
+) -> AsyncGenerator[Dict, None]:
+    """执行一次问答并以生成器形式产出事件。"""
+    if not settings.llm_key_configured:
+        yield {
+            "event": "error",
+            "data": {"msg": "AI 后台尚未配置大模型 API Key，请在 .env 中填写真实的 LLM_API_KEY 后重启服务"},
+        }
+        return
+
+    # S5 接入 dao/memory：加载包含本次提问在内的历史记忆
+    history = []
+    messages = [SystemMessage(content=SYSTEM_PROMPT)] + history
+
+    llm = _build_llm()
+    ctx = QueryContext()
+    tools = build_tools(ctx)
+    tool_map = {t.name: t for t in tools}
+    llm_with_tools = llm.bind_tools(tools)
+
+    final_answer = ""
+    finished = False
+
+    # ---------- Agent 推理循环（工具调用对前端透明） ----------
+    for step in range(settings.AGENT_MAX_STEPS):
+        aggregated = None
+        step_text = ""
+        async for chunk in llm_with_tools.astream(messages):
+            if chunk.content:
+                step_text += chunk.content
+                yield {"event": "token", "data": {"text": chunk.content}}
+            aggregated = chunk if aggregated is None else aggregated + chunk
+
+        messages.append(aggregated)
+        tool_calls = getattr(aggregated, "tool_calls", None) or []
+
+        if not tool_calls:
+            # 没有工具调用 = 最终回答（含拒答）
+            final_answer = step_text.strip()
+            finished = True
+            break
+
+        # 执行工具调用（同步的 PyMySQL 调用放到线程池，避免阻塞事件循环）
+        for call in tool_calls:
+            name = call.get("name", "")
+            args = call.get("args", {}) or {}
+            tool = tool_map.get(name)
+            if tool is None:
+                tool_result = f"工具 {name} 不存在"
+            else:
+                try:
+                    tool_result = await run_in_threadpool(tool.invoke, args)
+                except Exception as e:  # noqa: BLE001
+                    tool_result = f"工具执行异常：{e}"
+            messages.append(
+                ToolMessage(content=str(tool_result), tool_call_id=call.get("id"), name=name)
+            )
+
+    # ---------- 达到步数上限仍未收尾：要求模型直接作答 ----------
+    if not finished:
+        logger.warning(
+            "Agent 达到最大步数 %d，强制收尾，session=%s",
+            settings.AGENT_MAX_STEPS,
+            session_id,
+        )
+        messages.append(
+            HumanMessage(
+                content="请现在直接给出最终回答：若已经拿到数据就输出分析结论；"
+                "如果用户请求的是写操作或无关问题，就礼貌拒绝。不要再调用工具。"
+            )
+        )
+        fallback_text = ""
+        async for chunk in llm.astream(messages):
+            if chunk.content:
+                fallback_text += chunk.content
+                yield {"event": "token", "data": {"text": chunk.content}}
+        final_answer = fallback_text.strip()
+
+    logger.info(
+        "问答完成 user=%s session=%s 执行SQL=%s 失败尝试=%d",
+        user_id,
+        session_id,
+        ctx.executed,
+        ctx.failed_attempts,
+    )
+    yield {
+        "event": "done",
+        "data": {
+            "message_id": None,  # S5 落库后回填
+            "executed": ctx.executed,
+            "failed_attempts": ctx.failed_attempts,
+        },
+    }
