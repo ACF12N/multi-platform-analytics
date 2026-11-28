@@ -1,0 +1,26 @@
+"""面向多平台经营的电商商家智能数据分析系统 —— 后端服务入口。"""
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.routers import health
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title="Multi-Platform Analytics API",
+        description="NL2SQL 智能数据分析系统后端（论文第5章系统实现）",
+        version="0.1.0",
+    )
+    # 前端（Vue3 开发服务器）跨域访问
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    app.include_router(health.router)
+    return app
+
+
+app = create_app()

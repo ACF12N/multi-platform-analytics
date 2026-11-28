@@ -1,0 +1,28 @@
+# ===== Web 框架 =====
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-dotenv>=1.0.0
+
+# ===== 数据库 =====
+SQLAlchemy>=2.0.0
+PyMySQL>=1.1.0
+cryptography>=42.0.0
+
+# ===== 鉴权（校验若依 JWT + 共享 Redis） =====
+PyJWT>=2.8.0
+redis>=5.0.0
+
+# ===== SQL 安全解析 =====
+sqlparse>=0.5.0
+
+# ===== LangChain（智能体 / 工具调用 / 结构化输出） =====
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+
+# ===== 数据模型 =====
+pydantic>=2.7.0
+
+# ===== 测试（论文第6章 pytest 用例） =====
+pytest>=8.0.0
+httpx>=0.27.0
