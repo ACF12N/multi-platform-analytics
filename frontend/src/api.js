@@ -1,0 +1,80 @@
+/** 后端 API 封装：REST + SSE 流式。 */
+
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
+async function parseDetail(res) {
+  const body = await res.json().catch(() => null);
+  if (body && body.detail != null) {
+    return typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail);
+  }
+  if (body && body.msg) return body.msg;
+  return `请求失败（HTTP ${res.status}）`;
+}
+
+async function handle(res) {
+  if (!res.ok) throw new Error(await parseDetail(res));
+  return res.json();
+}
+
+export async function fetchSuggestions() {
+  const body = await handle(await fetch('/suggestions'));
+  return body.data || [];
+}
+
+export async function fetchSessions() {
+  const body = await handle(await fetch('/sessions'));
+  return body.data || [];
+}
+
+export async function createSession() {
+  const body = await handle(await fetch('/sessions', { method: 'POST' }));
+  return body.data;
+}
+
+export async function deleteSession(sessionId) {
+  await handle(await fetch(`/sessions/${sessionId}`, { method: 'DELETE' }));
+}
+
+export async function fetchMessages(sessionId) {
+  const body = await handle(await fetch(`/sessions/${sessionId}/messages`));
+  return body.data || [];
+}
+
+/**
+ * SSE 流式问答：POST + Fetch 流解析（EventSource 不支持 POST）。
+ * onEvent(event, data)：token{text} / chart{charts} / error{msg} / done{...}
+ */
+export async function streamChat(sessionId, question, onEvent) {
+  const res = await fetch(`/sessions/${sessionId}/chat`, {
+    method: 'POST',
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ question }),
+  });
+  if (!res.ok) throw new Error(await parseDetail(res));
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf('\n\n')) !== -1) {
+      const block = buf.slice(0, idx);
+      buf = buf.slice(idx + 2);
+      let event = 'message';
+      let data = '';
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event: ')) event = line.slice(7).trim();
+        else if (line.startsWith('data: ')) data += line.slice(6);
+      }
+      if (!data) continue;
+      try {
+        onEvent(event, JSON.parse(data));
+      } catch {
+        onEvent(event, { raw: data });
+      }
+    }
+  }
+}
