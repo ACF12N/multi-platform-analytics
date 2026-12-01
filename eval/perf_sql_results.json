@@ -1,0 +1,1215 @@
+{
+ "summary": {
+  "ran_at": "2026-12-01 11:32:22",
+  "total": 200,
+  "ok": 200,
+  "failed": 0,
+  "avg_ms": 12.69,
+  "p50_ms": 7.66,
+  "p95_ms": 57.26,
+  "max_ms": 73.58,
+  "min_ms": 0.09
+ },
+ "queries": [
+  {
+   "id": "Q001",
+   "family": "平台",
+   "avg_ms": 26.84,
+   "err": null
+  },
+  {
+   "id": "Q002",
+   "family": "平台",
+   "avg_ms": 2.96,
+   "err": null
+  },
+  {
+   "id": "Q003",
+   "family": "平台",
+   "avg_ms": 3.26,
+   "err": null
+  },
+  {
+   "id": "Q004",
+   "family": "平台",
+   "avg_ms": 3.27,
+   "err": null
+  },
+  {
+   "id": "Q005",
+   "family": "平台",
+   "avg_ms": 2.54,
+   "err": null
+  },
+  {
+   "id": "Q006",
+   "family": "平台",
+   "avg_ms": 1.49,
+   "err": null
+  },
+  {
+   "id": "Q007",
+   "family": "平台",
+   "avg_ms": 2.64,
+   "err": null
+  },
+  {
+   "id": "Q008",
+   "family": "平台",
+   "avg_ms": 1.89,
+   "err": null
+  },
+  {
+   "id": "Q009",
+   "family": "平台",
+   "avg_ms": 2.24,
+   "err": null
+  },
+  {
+   "id": "Q010",
+   "family": "平台",
+   "avg_ms": 2.98,
+   "err": null
+  },
+  {
+   "id": "Q011",
+   "family": "平台",
+   "avg_ms": 4.08,
+   "err": null
+  },
+  {
+   "id": "Q012",
+   "family": "平台",
+   "avg_ms": 4.67,
+   "err": null
+  },
+  {
+   "id": "Q013",
+   "family": "平台",
+   "avg_ms": 3.49,
+   "err": null
+  },
+  {
+   "id": "Q014",
+   "family": "平台",
+   "avg_ms": 2.17,
+   "err": null
+  },
+  {
+   "id": "Q015",
+   "family": "平台",
+   "avg_ms": 2.25,
+   "err": null
+  },
+  {
+   "id": "Q016",
+   "family": "平台",
+   "avg_ms": 2.21,
+   "err": null
+  },
+  {
+   "id": "Q017",
+   "family": "平台",
+   "avg_ms": 2.15,
+   "err": null
+  },
+  {
+   "id": "Q018",
+   "family": "平台",
+   "avg_ms": 73.58,
+   "err": null
+  },
+  {
+   "id": "Q019",
+   "family": "平台",
+   "avg_ms": 2.94,
+   "err": null
+  },
+  {
+   "id": "Q020",
+   "family": "平台",
+   "avg_ms": 1.87,
+   "err": null
+  },
+  {
+   "id": "Q021",
+   "family": "平台",
+   "avg_ms": 3.58,
+   "err": null
+  },
+  {
+   "id": "Q022",
+   "family": "平台",
+   "avg_ms": 2.2,
+   "err": null
+  },
+  {
+   "id": "Q023",
+   "family": "平台",
+   "avg_ms": 19.85,
+   "err": null
+  },
+  {
+   "id": "Q024",
+   "family": "平台",
+   "avg_ms": 0.14,
+   "err": null
+  },
+  {
+   "id": "Q025",
+   "family": "平台",
+   "avg_ms": 0.17,
+   "err": null
+  },
+  {
+   "id": "Q026",
+   "family": "平台",
+   "avg_ms": 0.11,
+   "err": null
+  },
+  {
+   "id": "Q027",
+   "family": "平台",
+   "avg_ms": 19.46,
+   "err": null
+  },
+  {
+   "id": "Q028",
+   "family": "平台",
+   "avg_ms": 13.77,
+   "err": null
+  },
+  {
+   "id": "Q029",
+   "family": "平台",
+   "avg_ms": 13.11,
+   "err": null
+  },
+  {
+   "id": "Q030",
+   "family": "平台",
+   "avg_ms": 8.64,
+   "err": null
+  },
+  {
+   "id": "Q031",
+   "family": "平台",
+   "avg_ms": 3.71,
+   "err": null
+  },
+  {
+   "id": "Q032",
+   "family": "平台",
+   "avg_ms": 3.82,
+   "err": null
+  },
+  {
+   "id": "Q033",
+   "family": "平台",
+   "avg_ms": 13.21,
+   "err": null
+  },
+  {
+   "id": "Q034",
+   "family": "平台",
+   "avg_ms": 13.76,
+   "err": null
+  },
+  {
+   "id": "Q035",
+   "family": "平台",
+   "avg_ms": 14.18,
+   "err": null
+  },
+  {
+   "id": "Q036",
+   "family": "平台",
+   "avg_ms": 9.54,
+   "err": null
+  },
+  {
+   "id": "Q037",
+   "family": "平台",
+   "avg_ms": 9.28,
+   "err": null
+  },
+  {
+   "id": "Q038",
+   "family": "平台",
+   "avg_ms": 9.09,
+   "err": null
+  },
+  {
+   "id": "Q039",
+   "family": "平台",
+   "avg_ms": 0.69,
+   "err": null
+  },
+  {
+   "id": "Q040",
+   "family": "平台",
+   "avg_ms": 15.89,
+   "err": null
+  },
+  {
+   "id": "Q041",
+   "family": "时间",
+   "avg_ms": 15.24,
+   "err": null
+  },
+  {
+   "id": "Q042",
+   "family": "时间",
+   "avg_ms": 11.69,
+   "err": null
+  },
+  {
+   "id": "Q043",
+   "family": "时间",
+   "avg_ms": 13.36,
+   "err": null
+  },
+  {
+   "id": "Q044",
+   "family": "时间",
+   "avg_ms": 14.91,
+   "err": null
+  },
+  {
+   "id": "Q045",
+   "family": "时间",
+   "avg_ms": 9.94,
+   "err": null
+  },
+  {
+   "id": "Q046",
+   "family": "时间",
+   "avg_ms": 9.98,
+   "err": null
+  },
+  {
+   "id": "Q047",
+   "family": "时间",
+   "avg_ms": 10.29,
+   "err": null
+  },
+  {
+   "id": "Q048",
+   "family": "时间",
+   "avg_ms": 14.64,
+   "err": null
+  },
+  {
+   "id": "Q049",
+   "family": "时间",
+   "avg_ms": 15.59,
+   "err": null
+  },
+  {
+   "id": "Q050",
+   "family": "时间",
+   "avg_ms": 3.84,
+   "err": null
+  },
+  {
+   "id": "Q051",
+   "family": "时间",
+   "avg_ms": 3.61,
+   "err": null
+  },
+  {
+   "id": "Q052",
+   "family": "时间",
+   "avg_ms": 3.45,
+   "err": null
+  },
+  {
+   "id": "Q053",
+   "family": "时间",
+   "avg_ms": 3.65,
+   "err": null
+  },
+  {
+   "id": "Q054",
+   "family": "时间",
+   "avg_ms": 7.54,
+   "err": null
+  },
+  {
+   "id": "Q055",
+   "family": "时间",
+   "avg_ms": 11.14,
+   "err": null
+  },
+  {
+   "id": "Q056",
+   "family": "时间",
+   "avg_ms": 9.25,
+   "err": null
+  },
+  {
+   "id": "Q057",
+   "family": "时间",
+   "avg_ms": 0.97,
+   "err": null
+  },
+  {
+   "id": "Q058",
+   "family": "时间",
+   "avg_ms": 1.15,
+   "err": null
+  },
+  {
+   "id": "Q059",
+   "family": "时间",
+   "avg_ms": 2.25,
+   "err": null
+  },
+  {
+   "id": "Q060",
+   "family": "时间",
+   "avg_ms": 2.37,
+   "err": null
+  },
+  {
+   "id": "Q061",
+   "family": "时间",
+   "avg_ms": 16.46,
+   "err": null
+  },
+  {
+   "id": "Q062",
+   "family": "时间",
+   "avg_ms": 7.66,
+   "err": null
+  },
+  {
+   "id": "Q063",
+   "family": "时间",
+   "avg_ms": 6.19,
+   "err": null
+  },
+  {
+   "id": "Q064",
+   "family": "时间",
+   "avg_ms": 12.33,
+   "err": null
+  },
+  {
+   "id": "Q065",
+   "family": "时间",
+   "avg_ms": 10.34,
+   "err": null
+  },
+  {
+   "id": "Q066",
+   "family": "时间",
+   "avg_ms": 0.85,
+   "err": null
+  },
+  {
+   "id": "Q067",
+   "family": "时间",
+   "avg_ms": 0.9,
+   "err": null
+  },
+  {
+   "id": "Q068",
+   "family": "时间",
+   "avg_ms": 0.83,
+   "err": null
+  },
+  {
+   "id": "Q069",
+   "family": "时间",
+   "avg_ms": 0.94,
+   "err": null
+  },
+  {
+   "id": "Q070",
+   "family": "时间",
+   "avg_ms": 3.92,
+   "err": null
+  },
+  {
+   "id": "Q071",
+   "family": "时间",
+   "avg_ms": 13.49,
+   "err": null
+  },
+  {
+   "id": "Q072",
+   "family": "时间",
+   "avg_ms": 13.55,
+   "err": null
+  },
+  {
+   "id": "Q073",
+   "family": "时间",
+   "avg_ms": 1.74,
+   "err": null
+  },
+  {
+   "id": "Q074",
+   "family": "时间",
+   "avg_ms": 13.1,
+   "err": null
+  },
+  {
+   "id": "Q075",
+   "family": "时间",
+   "avg_ms": 13.07,
+   "err": null
+  },
+  {
+   "id": "Q076",
+   "family": "时间",
+   "avg_ms": 53.83,
+   "err": null
+  },
+  {
+   "id": "Q077",
+   "family": "时间",
+   "avg_ms": 12.1,
+   "err": null
+  },
+  {
+   "id": "Q078",
+   "family": "时间",
+   "avg_ms": 4.75,
+   "err": null
+  },
+  {
+   "id": "Q079",
+   "family": "时间",
+   "avg_ms": 8.23,
+   "err": null
+  },
+  {
+   "id": "Q080",
+   "family": "时间",
+   "avg_ms": 0.83,
+   "err": null
+  },
+  {
+   "id": "Q081",
+   "family": "商品类目",
+   "avg_ms": 72.92,
+   "err": null
+  },
+  {
+   "id": "Q082",
+   "family": "商品类目",
+   "avg_ms": 71.47,
+   "err": null
+  },
+  {
+   "id": "Q083",
+   "family": "商品类目",
+   "avg_ms": 68.93,
+   "err": null
+  },
+  {
+   "id": "Q084",
+   "family": "商品类目",
+   "avg_ms": 72.53,
+   "err": null
+  },
+  {
+   "id": "Q085",
+   "family": "商品类目",
+   "avg_ms": 70.36,
+   "err": null
+  },
+  {
+   "id": "Q086",
+   "family": "商品类目",
+   "avg_ms": 47.79,
+   "err": null
+  },
+  {
+   "id": "Q087",
+   "family": "商品类目",
+   "avg_ms": 72.6,
+   "err": null
+  },
+  {
+   "id": "Q088",
+   "family": "商品类目",
+   "avg_ms": 46.79,
+   "err": null
+  },
+  {
+   "id": "Q089",
+   "family": "商品类目",
+   "avg_ms": 0.31,
+   "err": null
+  },
+  {
+   "id": "Q090",
+   "family": "商品类目",
+   "avg_ms": 57.26,
+   "err": null
+  },
+  {
+   "id": "Q091",
+   "family": "商品类目",
+   "avg_ms": 0.25,
+   "err": null
+  },
+  {
+   "id": "Q092",
+   "family": "商品类目",
+   "avg_ms": 57.2,
+   "err": null
+  },
+  {
+   "id": "Q093",
+   "family": "商品类目",
+   "avg_ms": 0.21,
+   "err": null
+  },
+  {
+   "id": "Q094",
+   "family": "商品类目",
+   "avg_ms": 0.1,
+   "err": null
+  },
+  {
+   "id": "Q095",
+   "family": "商品类目",
+   "avg_ms": 27.76,
+   "err": null
+  },
+  {
+   "id": "Q096",
+   "family": "商品类目",
+   "avg_ms": 0.25,
+   "err": null
+  },
+  {
+   "id": "Q097",
+   "family": "商品类目",
+   "avg_ms": 0.13,
+   "err": null
+  },
+  {
+   "id": "Q098",
+   "family": "商品类目",
+   "avg_ms": 0.22,
+   "err": null
+  },
+  {
+   "id": "Q099",
+   "family": "商品类目",
+   "avg_ms": 61.65,
+   "err": null
+  },
+  {
+   "id": "Q100",
+   "family": "商品类目",
+   "avg_ms": 16.49,
+   "err": null
+  },
+  {
+   "id": "Q101",
+   "family": "商品类目",
+   "avg_ms": 68.08,
+   "err": null
+  },
+  {
+   "id": "Q102",
+   "family": "商品类目",
+   "avg_ms": 3.86,
+   "err": null
+  },
+  {
+   "id": "Q103",
+   "family": "商品类目",
+   "avg_ms": 0.19,
+   "err": null
+  },
+  {
+   "id": "Q104",
+   "family": "商品类目",
+   "avg_ms": 0.11,
+   "err": null
+  },
+  {
+   "id": "Q105",
+   "family": "商品类目",
+   "avg_ms": 45.87,
+   "err": null
+  },
+  {
+   "id": "Q106",
+   "family": "商品类目",
+   "avg_ms": 0.31,
+   "err": null
+  },
+  {
+   "id": "Q107",
+   "family": "商品类目",
+   "avg_ms": 25.67,
+   "err": null
+  },
+  {
+   "id": "Q108",
+   "family": "商品类目",
+   "avg_ms": 25.54,
+   "err": null
+  },
+  {
+   "id": "Q109",
+   "family": "商品类目",
+   "avg_ms": 28.99,
+   "err": null
+  },
+  {
+   "id": "Q110",
+   "family": "商品类目",
+   "avg_ms": 49.16,
+   "err": null
+  },
+  {
+   "id": "Q111",
+   "family": "商品类目",
+   "avg_ms": 25.47,
+   "err": null
+  },
+  {
+   "id": "Q112",
+   "family": "商品类目",
+   "avg_ms": 12.58,
+   "err": null
+  },
+  {
+   "id": "Q113",
+   "family": "商品类目",
+   "avg_ms": 23.37,
+   "err": null
+  },
+  {
+   "id": "Q114",
+   "family": "商品类目",
+   "avg_ms": 15.83,
+   "err": null
+  },
+  {
+   "id": "Q115",
+   "family": "商品类目",
+   "avg_ms": 32.5,
+   "err": null
+  },
+  {
+   "id": "Q116",
+   "family": "商品类目",
+   "avg_ms": 45.46,
+   "err": null
+  },
+  {
+   "id": "Q117",
+   "family": "店铺结算",
+   "avg_ms": 19.71,
+   "err": null
+  },
+  {
+   "id": "Q118",
+   "family": "店铺结算",
+   "avg_ms": 11.0,
+   "err": null
+  },
+  {
+   "id": "Q119",
+   "family": "店铺结算",
+   "avg_ms": 7.93,
+   "err": null
+  },
+  {
+   "id": "Q120",
+   "family": "店铺结算",
+   "avg_ms": 4.6,
+   "err": null
+  },
+  {
+   "id": "Q121",
+   "family": "店铺结算",
+   "avg_ms": 6.91,
+   "err": null
+  },
+  {
+   "id": "Q122",
+   "family": "店铺结算",
+   "avg_ms": 4.99,
+   "err": null
+  },
+  {
+   "id": "Q123",
+   "family": "店铺结算",
+   "avg_ms": 12.14,
+   "err": null
+  },
+  {
+   "id": "Q124",
+   "family": "店铺结算",
+   "avg_ms": 0.26,
+   "err": null
+  },
+  {
+   "id": "Q125",
+   "family": "店铺结算",
+   "avg_ms": 5.64,
+   "err": null
+  },
+  {
+   "id": "Q126",
+   "family": "店铺结算",
+   "avg_ms": 2.11,
+   "err": null
+  },
+  {
+   "id": "Q127",
+   "family": "店铺结算",
+   "avg_ms": 2.07,
+   "err": null
+  },
+  {
+   "id": "Q128",
+   "family": "店铺结算",
+   "avg_ms": 2.2,
+   "err": null
+  },
+  {
+   "id": "Q129",
+   "family": "店铺结算",
+   "avg_ms": 0.29,
+   "err": null
+  },
+  {
+   "id": "Q130",
+   "family": "店铺结算",
+   "avg_ms": 1.24,
+   "err": null
+  },
+  {
+   "id": "Q131",
+   "family": "店铺结算",
+   "avg_ms": 0.76,
+   "err": null
+  },
+  {
+   "id": "Q132",
+   "family": "店铺结算",
+   "avg_ms": 1.88,
+   "err": null
+  },
+  {
+   "id": "Q133",
+   "family": "店铺结算",
+   "avg_ms": 0.13,
+   "err": null
+  },
+  {
+   "id": "Q134",
+   "family": "店铺结算",
+   "avg_ms": 0.1,
+   "err": null
+  },
+  {
+   "id": "Q135",
+   "family": "店铺结算",
+   "avg_ms": 0.09,
+   "err": null
+  },
+  {
+   "id": "Q136",
+   "family": "店铺结算",
+   "avg_ms": 0.1,
+   "err": null
+  },
+  {
+   "id": "Q137",
+   "family": "店铺结算",
+   "avg_ms": 14.9,
+   "err": null
+  },
+  {
+   "id": "Q138",
+   "family": "店铺结算",
+   "avg_ms": 8.6,
+   "err": null
+  },
+  {
+   "id": "Q139",
+   "family": "店铺结算",
+   "avg_ms": 16.82,
+   "err": null
+  },
+  {
+   "id": "Q140",
+   "family": "店铺结算",
+   "avg_ms": 17.11,
+   "err": null
+  },
+  {
+   "id": "Q141",
+   "family": "店铺结算",
+   "avg_ms": 0.17,
+   "err": null
+  },
+  {
+   "id": "Q142",
+   "family": "店铺结算",
+   "avg_ms": 0.1,
+   "err": null
+  },
+  {
+   "id": "Q143",
+   "family": "店铺结算",
+   "avg_ms": 0.12,
+   "err": null
+  },
+  {
+   "id": "Q144",
+   "family": "店铺结算",
+   "avg_ms": 1.46,
+   "err": null
+  },
+  {
+   "id": "Q145",
+   "family": "店铺结算",
+   "avg_ms": 19.32,
+   "err": null
+  },
+  {
+   "id": "Q146",
+   "family": "店铺结算",
+   "avg_ms": 20.32,
+   "err": null
+  },
+  {
+   "id": "Q147",
+   "family": "商品类目",
+   "avg_ms": 26.51,
+   "err": null
+  },
+  {
+   "id": "Q148",
+   "family": "商品类目",
+   "avg_ms": 12.69,
+   "err": null
+  },
+  {
+   "id": "Q149",
+   "family": "商品类目",
+   "avg_ms": 23.78,
+   "err": null
+  },
+  {
+   "id": "Q150",
+   "family": "商品类目",
+   "avg_ms": 16.48,
+   "err": null
+  },
+  {
+   "id": "Q151",
+   "family": "客户画像",
+   "avg_ms": 0.19,
+   "err": null
+  },
+  {
+   "id": "Q152",
+   "family": "客户画像",
+   "avg_ms": 0.19,
+   "err": null
+  },
+  {
+   "id": "Q153",
+   "family": "客户画像",
+   "avg_ms": 0.11,
+   "err": null
+  },
+  {
+   "id": "Q154",
+   "family": "客户画像",
+   "avg_ms": 0.1,
+   "err": null
+  },
+  {
+   "id": "Q155",
+   "family": "客户画像",
+   "avg_ms": 1.25,
+   "err": null
+  },
+  {
+   "id": "Q156",
+   "family": "客户画像",
+   "avg_ms": 17.67,
+   "err": null
+  },
+  {
+   "id": "Q157",
+   "family": "客户画像",
+   "avg_ms": 0.31,
+   "err": null
+  },
+  {
+   "id": "Q158",
+   "family": "客户画像",
+   "avg_ms": 19.38,
+   "err": null
+  },
+  {
+   "id": "Q159",
+   "family": "客户画像",
+   "avg_ms": 18.37,
+   "err": null
+  },
+  {
+   "id": "Q160",
+   "family": "客户画像",
+   "avg_ms": 1.37,
+   "err": null
+  },
+  {
+   "id": "Q161",
+   "family": "客户画像",
+   "avg_ms": 19.35,
+   "err": null
+  },
+  {
+   "id": "Q162",
+   "family": "客户画像",
+   "avg_ms": 11.1,
+   "err": null
+  },
+  {
+   "id": "Q163",
+   "family": "客户画像",
+   "avg_ms": 13.83,
+   "err": null
+  },
+  {
+   "id": "Q164",
+   "family": "客户画像",
+   "avg_ms": 11.68,
+   "err": null
+  },
+  {
+   "id": "Q165",
+   "family": "客户画像",
+   "avg_ms": 0.27,
+   "err": null
+  },
+  {
+   "id": "Q166",
+   "family": "客户画像",
+   "avg_ms": 0.37,
+   "err": null
+  },
+  {
+   "id": "Q167",
+   "family": "客户画像",
+   "avg_ms": 19.98,
+   "err": null
+  },
+  {
+   "id": "Q168",
+   "family": "客户画像",
+   "avg_ms": 19.25,
+   "err": null
+  },
+  {
+   "id": "Q169",
+   "family": "客户画像",
+   "avg_ms": 1.05,
+   "err": null
+  },
+  {
+   "id": "Q170",
+   "family": "客户画像",
+   "avg_ms": 9.59,
+   "err": null
+  },
+  {
+   "id": "Q171",
+   "family": "综合",
+   "avg_ms": 0.27,
+   "err": null
+  },
+  {
+   "id": "Q172",
+   "family": "综合",
+   "avg_ms": 12.53,
+   "err": null
+  },
+  {
+   "id": "Q173",
+   "family": "综合",
+   "avg_ms": 13.95,
+   "err": null
+  },
+  {
+   "id": "Q174",
+   "family": "综合",
+   "avg_ms": 10.29,
+   "err": null
+  },
+  {
+   "id": "Q175",
+   "family": "综合",
+   "avg_ms": 8.64,
+   "err": null
+  },
+  {
+   "id": "Q176",
+   "family": "综合",
+   "avg_ms": 2.41,
+   "err": null
+  },
+  {
+   "id": "Q177",
+   "family": "综合",
+   "avg_ms": 3.53,
+   "err": null
+  },
+  {
+   "id": "Q178",
+   "family": "综合",
+   "avg_ms": 14.54,
+   "err": null
+  },
+  {
+   "id": "Q179",
+   "family": "综合",
+   "avg_ms": 10.18,
+   "err": null
+  },
+  {
+   "id": "Q180",
+   "family": "综合",
+   "avg_ms": 52.0,
+   "err": null
+  },
+  {
+   "id": "Q181",
+   "family": "综合",
+   "avg_ms": 14.78,
+   "err": null
+  },
+  {
+   "id": "Q182",
+   "family": "综合",
+   "avg_ms": 4.88,
+   "err": null
+  },
+  {
+   "id": "Q183",
+   "family": "综合",
+   "avg_ms": 15.32,
+   "err": null
+  },
+  {
+   "id": "Q184",
+   "family": "综合",
+   "avg_ms": 11.13,
+   "err": null
+  },
+  {
+   "id": "Q185",
+   "family": "综合",
+   "avg_ms": 17.75,
+   "err": null
+  },
+  {
+   "id": "Q186",
+   "family": "综合",
+   "avg_ms": 8.66,
+   "err": null
+  },
+  {
+   "id": "Q187",
+   "family": "综合",
+   "avg_ms": 6.87,
+   "err": null
+  },
+  {
+   "id": "Q188",
+   "family": "综合",
+   "avg_ms": 0.17,
+   "err": null
+  },
+  {
+   "id": "Q189",
+   "family": "综合",
+   "avg_ms": 2.84,
+   "err": null
+  },
+  {
+   "id": "Q190",
+   "family": "综合",
+   "avg_ms": 0.19,
+   "err": null
+  },
+  {
+   "id": "Q191",
+   "family": "综合",
+   "avg_ms": 12.27,
+   "err": null
+  },
+  {
+   "id": "Q192",
+   "family": "综合",
+   "avg_ms": 2.35,
+   "err": null
+  },
+  {
+   "id": "Q193",
+   "family": "综合",
+   "avg_ms": 7.37,
+   "err": null
+  },
+  {
+   "id": "Q194",
+   "family": "综合",
+   "avg_ms": 3.11,
+   "err": null
+  },
+  {
+   "id": "Q195",
+   "family": "综合",
+   "avg_ms": 22.74,
+   "err": null
+  },
+  {
+   "id": "Q196",
+   "family": "综合",
+   "avg_ms": 2.27,
+   "err": null
+  },
+  {
+   "id": "Q197",
+   "family": "综合",
+   "avg_ms": 0.72,
+   "err": null
+  },
+  {
+   "id": "Q198",
+   "family": "综合",
+   "avg_ms": 0.3,
+   "err": null
+  },
+  {
+   "id": "Q199",
+   "family": "综合",
+   "avg_ms": 3.28,
+   "err": null
+  },
+  {
+   "id": "Q200",
+   "family": "综合",
+   "avg_ms": 12.63,
+   "err": null
+  }
+ ]
+}
