@@ -1,3 +1,5 @@
 frontend/node_modules/
 frontend/dist/
 .vite/
+
+eval/__pycache__/
