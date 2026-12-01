@@ -1,0 +1,106 @@
+{
+ "summary": {
+  "ran_at": "2026-11-30 19:43:01",
+  "total": {
+   "n": 3,
+   "responded": 3,
+   "executed": 3,
+   "sql_exec_ok": 3,
+   "strict": 1,
+   "lenient": 3
+  },
+  "by_family": {
+   "平台": {
+    "n": 3,
+    "resp": 3,
+    "exec": 3,
+    "ok": 3,
+    "strict": 1,
+    "lenient": 3,
+    "ms": 11742
+   }
+  },
+  "by_difficulty": {
+   "中": {
+    "n": 1,
+    "strict": 1,
+    "lenient": 1
+   },
+   "易": {
+    "n": 2,
+    "strict": 0,
+    "lenient": 2
+   }
+  },
+  "latency_ms": {
+   "avg": 3914,
+   "max": 5768,
+   "p50": 3204
+  }
+ },
+ "records": [
+  {
+   "id": "Q001",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台的GMV、订单量和客单价对比",
+   "latency_ms": 5768,
+   "error": null,
+   "responded": true,
+   "executed": true,
+   "failed_attempts": 0,
+   "sql": "SELECT /*+ MAX_EXECUTION_TIME(10000) */ * FROM (SELECT p.platform_name,\n       COUNT(o.order_id) AS order_cnt,\n       ROUND(SUM(o.payment_amount), 2) AS gmv,\n       ROUND(SUM(o.payment_amount) / NULLIF(COUNT(o.order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC) AS _guard_sub LIMIT 1000",
+   "text_chars": 865,
+   "charts": 1,
+   "gold_err": null,
+   "model_err": null,
+   "sql_exec_ok": true,
+   "gold_n": 4,
+   "model_n": 4,
+   "strict": true,
+   "lenient": true
+  },
+  {
+   "id": "Q002",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "淘宝的GMV是多少",
+   "latency_ms": 3204,
+   "error": null,
+   "responded": true,
+   "executed": true,
+   "failed_attempts": 0,
+   "sql": "SELECT /*+ MAX_EXECUTION_TIME(10000) */ * FROM (SELECT p.platform_name,\n       COUNT(DISTINCT o.order_id) AS order_cnt,\n       ROUND(SUM(o.payment_amount), 2) AS gmv,\n       ROUND(SUM(o.payment_amount) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.platform_id = 1\n GROUP BY p.platform_id, p.platform_name) AS _guard_sub LIMIT 1000",
+   "text_chars": 316,
+   "charts": 0,
+   "gold_err": null,
+   "model_err": null,
+   "sql_exec_ok": true,
+   "gold_n": 1,
+   "model_n": 1,
+   "strict": false,
+   "lenient": true
+  },
+  {
+   "id": "Q003",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "淘宝一共成交了多少笔订单",
+   "latency_ms": 2770,
+   "error": null,
+   "responded": true,
+   "executed": true,
+   "failed_attempts": 0,
+   "sql": "SELECT /*+ MAX_EXECUTION_TIME(10000) */ * FROM (SELECT p.platform_name, COUNT(DISTINCT o.order_id) AS order_cnt, ROUND(SUM(o.payment_amount), 2) AS gmv FROM fact_orders o JOIN dim_platform p ON p.platform_id = o.platform_id WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 1 GROUP BY p.platform_name) AS _guard_sub LIMIT 1000",
+   "text_chars": 215,
+   "charts": 0,
+   "gold_err": null,
+   "model_err": null,
+   "sql_exec_ok": true,
+   "gold_n": 1,
+   "model_n": 1,
+   "strict": false,
+   "lenient": true
+  }
+ ]
+}

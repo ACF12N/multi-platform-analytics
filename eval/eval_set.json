@@ -1,0 +1,1427 @@
+{
+ "meta": {
+  "title": "面向多平台经营的电商商家的智能数据分析系统——NL2SQL问句评测集",
+  "generated_at": "2026-12-01 09:33:59",
+  "total": 200,
+  "families": {
+   "平台": 40,
+   "时间": 40,
+   "商品类目": 40,
+   "店铺结算": 30,
+   "客户画像": 20,
+   "综合": 30
+  },
+  "difficulty": {
+   "中": 124,
+   "易": 62,
+   "难": 14
+  },
+  "gmv_rule": "order_status IN (1, 2, 3, 5)",
+  "db": "MySQL 5.7 (multi_platform_dw)",
+  "tables": 8,
+  "rows": 76925,
+  "period": "2025-01-01 ~ 2026-11-10"
+ },
+ "items": [
+  {
+   "id": "Q001",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台的GMV、订单量和客单价对比",
+   "sql": "SELECT p.platform_name, COUNT(DISTINCT o.order_id) AS order_cnt,\n       ROUND(SUM(o.payment_amount), 2) AS gmv,\n       ROUND(SUM(o.payment_amount) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q002",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "淘宝的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 1"
+  },
+  {
+   "id": "Q003",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "淘宝一共成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 1"
+  },
+  {
+   "id": "Q004",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "淘宝的客单价是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount) / NULLIF(COUNT(DISTINCT order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 1"
+  },
+  {
+   "id": "Q005",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "淘宝的退款率是多少",
+   "sql": "SELECT ROUND(100 * SUM(order_status = 5) / NULLIF(COUNT(order_id), 0), 2) AS refund_rate_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 1"
+  },
+  {
+   "id": "Q006",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "京东的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 2"
+  },
+  {
+   "id": "Q007",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "京东一共成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 2"
+  },
+  {
+   "id": "Q008",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "京东的客单价是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount) / NULLIF(COUNT(DISTINCT order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 2"
+  },
+  {
+   "id": "Q009",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "京东的退款率是多少",
+   "sql": "SELECT ROUND(100 * SUM(order_status = 5) / NULLIF(COUNT(order_id), 0), 2) AS refund_rate_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 2"
+  },
+  {
+   "id": "Q010",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "拼多多的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 3"
+  },
+  {
+   "id": "Q011",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "拼多多一共成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 3"
+  },
+  {
+   "id": "Q012",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "拼多多的客单价是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount) / NULLIF(COUNT(DISTINCT order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 3"
+  },
+  {
+   "id": "Q013",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "拼多多的退款率是多少",
+   "sql": "SELECT ROUND(100 * SUM(order_status = 5) / NULLIF(COUNT(order_id), 0), 2) AS refund_rate_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 3"
+  },
+  {
+   "id": "Q014",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "抖音的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 4"
+  },
+  {
+   "id": "Q015",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "抖音一共成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 4"
+  },
+  {
+   "id": "Q016",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "抖音的客单价是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount) / NULLIF(COUNT(DISTINCT order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 4"
+  },
+  {
+   "id": "Q017",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "抖音的退款率是多少",
+   "sql": "SELECT ROUND(100 * SUM(order_status = 5) / NULLIF(COUNT(order_id), 0), 2) AS refund_rate_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 4"
+  },
+  {
+   "id": "Q018",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台一共卖了多少件商品（按订单明细统计）",
+   "sql": "SELECT p.platform_name, SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY total_qty DESC"
+  },
+  {
+   "id": "Q019",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "淘宝的折扣率是多少",
+   "sql": "SELECT ROUND(100 * SUM(discount_amount) / NULLIF(SUM(total_amount), 0), 2) AS discount_pct\n  FROM fact_orders\n WHERE platform_id = 1"
+  },
+  {
+   "id": "Q020",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "京东的折扣率是多少",
+   "sql": "SELECT ROUND(100 * SUM(discount_amount) / NULLIF(SUM(total_amount), 0), 2) AS discount_pct\n  FROM fact_orders\n WHERE platform_id = 2"
+  },
+  {
+   "id": "Q021",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "拼多多的折扣率是多少",
+   "sql": "SELECT ROUND(100 * SUM(discount_amount) / NULLIF(SUM(total_amount), 0), 2) AS discount_pct\n  FROM fact_orders\n WHERE platform_id = 3"
+  },
+  {
+   "id": "Q022",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "抖音的折扣率是多少",
+   "sql": "SELECT ROUND(100 * SUM(discount_amount) / NULLIF(SUM(total_amount), 0), 2) AS discount_pct\n  FROM fact_orders\n WHERE platform_id = 4"
+  },
+  {
+   "id": "Q023",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台的退款金额合计",
+   "sql": "SELECT p.platform_name, ROUND(SUM(CASE WHEN o.order_status = 5 THEN o.payment_amount ELSE 0 END), 2) AS refund_gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY refund_gmv DESC"
+  },
+  {
+   "id": "Q024",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "四个平台的佣金费率分别是多少",
+   "sql": "SELECT platform_name, commission_rate\n  FROM dim_platform\n ORDER BY platform_id"
+  },
+  {
+   "id": "Q025",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "各平台的大促放大倍数",
+   "sql": "SELECT platform_name, promo_multiplier\n  FROM dim_platform\n ORDER BY platform_id"
+  },
+  {
+   "id": "Q026",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "各平台配置的核心下单时段",
+   "sql": "SELECT platform_name, peak_hour_start, peak_hour_end\n  FROM dim_platform\n ORDER BY platform_id"
+  },
+  {
+   "id": "Q027",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "GMV最高的平台是哪个",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q028",
+   "family": "平台",
+   "difficulty": "易",
+   "question": "哪个平台的订单量最多",
+   "sql": "SELECT p.platform_name, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY order_cnt DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q029",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "哪个平台的客单价最高",
+   "sql": "SELECT p.platform_name,\n       ROUND(SUM(o.payment_amount) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY avg_order_amount DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q030",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "京东的GMV比淘宝少多少",
+   "sql": "SELECT ROUND(MAX(CASE WHEN o.platform_id = 2 THEN o.payment_amount END) -\n             MAX(CASE WHEN o.platform_id = 1 THEN o.payment_amount END), 2) AS diff_gmv\n  FROM (SELECT platform_id, SUM(payment_amount) AS payment_amount\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY platform_id) o"
+  },
+  {
+   "id": "Q031",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "淘宝和拼多多的GMV合计是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id IN (1, 3)"
+  },
+  {
+   "id": "Q032",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "抖音的GMV占四平台总GMV的比例是多少（百分比）",
+   "sql": "SELECT ROUND(100 * SUM(CASE WHEN platform_id = 4 THEN payment_amount ELSE 0 END) /\n             NULLIF(SUM(payment_amount), 0), 2) AS dy_gmv_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q033",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台的结算净额是多少",
+   "sql": "SELECT p.platform_name, ROUND(SUM(s.settlement_amount), 2) AS settlement_net\n  FROM fact_settlement s\n  JOIN dim_platform p ON p.platform_id = s.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY settlement_net DESC"
+  },
+  {
+   "id": "Q034",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台收取的佣金合计",
+   "sql": "SELECT p.platform_name, ROUND(SUM(s.commission_amount), 2) AS commission_total\n  FROM fact_settlement s\n  JOIN dim_platform p ON p.platform_id = s.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY commission_total DESC"
+  },
+  {
+   "id": "Q035",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "2026年各平台的GMV",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2026-01-01' AND o.order_date < '2027-01-01'\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q036",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "2025年双11当天各平台的GMV",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND DATE(o.order_date) = '2025-11-11'\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q037",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "618当天各平台的订单量",
+   "sql": "SELECT p.platform_name, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND DATE(o.order_date) = '2025-06-18'\n GROUP BY p.platform_id, p.platform_name\n ORDER BY order_cnt DESC"
+  },
+  {
+   "id": "Q038",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台已结算的订单笔数",
+   "sql": "SELECT p.platform_name, COUNT(DISTINCT s.settlement_id) AS settled_cnt\n  FROM fact_settlement s\n  JOIN dim_platform p ON p.platform_id = s.platform_id\n WHERE s.settlement_status = 1\n GROUP BY p.platform_id, p.platform_name\n ORDER BY settled_cnt DESC"
+  },
+  {
+   "id": "Q039",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台的待结算金额",
+   "sql": "SELECT p.platform_name, ROUND(SUM(s.gross_amount), 2) AS pending_gmv\n  FROM fact_settlement s\n  JOIN dim_platform p ON p.platform_id = s.platform_id\n WHERE s.settlement_status = 0\n GROUP BY p.platform_id, p.platform_name\n ORDER BY pending_gmv DESC"
+  },
+  {
+   "id": "Q040",
+   "family": "平台",
+   "difficulty": "中",
+   "question": "各平台平均每笔订单的优惠金额",
+   "sql": "SELECT p.platform_name,\n       ROUND(SUM(o.discount_amount) / NULLIF(COUNT(o.order_id), 0), 2) AS avg_discount\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY avg_discount DESC"
+  },
+  {
+   "id": "Q041",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "全平台每月GMV趋势",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q042",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每月订单量趋势",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q043",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每月客单价趋势",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(o.payment_amount) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS avg_order_amount\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q044",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每月退款率趋势",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(100 * SUM(o.order_status = 5) / NULLIF(COUNT(o.order_id), 0), 2) AS refund_rate_pct\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q045",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "2026年上半年各平台每月GMV趋势",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(CASE WHEN o.platform_id = 1 THEN o.payment_amount ELSE 0 END), 2) AS tb_gmv,\n       ROUND(SUM(CASE WHEN o.platform_id = 2 THEN o.payment_amount ELSE 0 END), 2) AS jd_gmv,\n       ROUND(SUM(CASE WHEN o.platform_id = 3 THEN o.payment_amount ELSE 0 END), 2) AS pdd_gmv,\n       ROUND(SUM(CASE WHEN o.platform_id = 4 THEN o.payment_amount ELSE 0 END), 2) AS dy_gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2026-01-01' AND o.order_date < '2026-07-01'\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q046",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "2025年每个月的GMV",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01'\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q047",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "2026年每个月的GMV",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2026-01-01' AND o.order_date < '2027-01-01'\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q048",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "GMV最高的月份是哪个月",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q049",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "GMV最低的月份是哪个月",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY gmv ASC\n LIMIT 1"
+  },
+  {
+   "id": "Q050",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2025年双11当天的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND DATE(order_date) = '2025-11-11'"
+  },
+  {
+   "id": "Q051",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2025年双11当天成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND DATE(order_date) = '2025-11-11'"
+  },
+  {
+   "id": "Q052",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2025年618当天的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND DATE(order_date) = '2025-06-18'"
+  },
+  {
+   "id": "Q053",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2025年618当天成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND DATE(order_date) = '2025-06-18'"
+  },
+  {
+   "id": "Q054",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "日GMV最高的5天是哪些",
+   "sql": "SELECT DATE(o.order_date) AS stat_date, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_date\n ORDER BY gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q055",
+   "family": "时间",
+   "difficulty": "难",
+   "question": "2025年双11当天GMV是日常日均GMV的多少倍",
+   "sql": "SELECT ROUND((SELECT SUM(payment_amount)\n                FROM fact_orders\n               WHERE order_status IN (1, 2, 3, 5)\n                 AND DATE(order_date) = '2025-11-11') /\n             NULLIF(AVG(daily.gmv), 0), 2) AS promo_ratio\n  FROM (SELECT DATE(order_date) AS d, SUM(payment_amount) AS gmv\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY DATE(order_date)) daily"
+  },
+  {
+   "id": "Q056",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每天的订单量按下单日期分布",
+   "sql": "SELECT DATE(o.order_date) AS stat_date, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_date\n ORDER BY stat_date ASC"
+  },
+  {
+   "id": "Q057",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "双11当月的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2025-11-01' AND order_date < '2025-12-01'"
+  },
+  {
+   "id": "Q058",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "618当月的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2025-06-01' AND order_date < '2025-07-01'"
+  },
+  {
+   "id": "Q059",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "抖音在晚上19点到23点的订单量是多少",
+   "sql": "SELECT COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.platform_id = 4\n   AND HOUR(o.order_date) >= 19 AND HOUR(o.order_date) <= 23"
+  },
+  {
+   "id": "Q060",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "抖音晚间19-23点的GMV占其总GMV的比例（百分比）",
+   "sql": "SELECT ROUND(100 * SUM(CASE WHEN HOUR(o.order_date) >= 19 AND HOUR(o.order_date) <= 23\n                            THEN o.payment_amount ELSE 0 END) /\n             NULLIF(SUM(o.payment_amount), 0), 2) AS night_gmv_pct\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 4"
+  },
+  {
+   "id": "Q061",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "各平台订单量按小时分布",
+   "sql": "SELECT p.platform_name, HOUR(o.order_date) AS hour_of_day,\n       COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name, hour_of_day\n ORDER BY p.platform_id, hour_of_day ASC"
+  },
+  {
+   "id": "Q062",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "全部订单按小时分布（0-23点）",
+   "sql": "SELECT HOUR(o.order_date) AS hour_of_day, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY hour_of_day\n ORDER BY hour_of_day ASC"
+  },
+  {
+   "id": "Q063",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "2025年和2026年的GMV对比",
+   "sql": "SELECT YEAR(o.order_date) AS stat_year, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_year\n ORDER BY stat_year ASC"
+  },
+  {
+   "id": "Q064",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "各季度的GMV",
+   "sql": "SELECT CONCAT(YEAR(o.order_date), '-Q', QUARTER(o.order_date)) AS stat_quarter,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_quarter\n ORDER BY stat_quarter ASC"
+  },
+  {
+   "id": "Q065",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "2026年各季度的GMV",
+   "sql": "SELECT CONCAT(YEAR(o.order_date), '-Q', QUARTER(o.order_date)) AS stat_quarter,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2026-01-01' AND o.order_date < '2027-01-01'\n GROUP BY stat_quarter\n ORDER BY stat_quarter ASC"
+  },
+  {
+   "id": "Q066",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每月新增的注册客户数",
+   "sql": "SELECT DATE_FORMAT(register_date, '%Y-%m') AS stat_month, COUNT(*) AS new_customer_cnt\n  FROM dim_customer\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q067",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2025年11月的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2025-11-01' AND order_date < '2025-12-01'"
+  },
+  {
+   "id": "Q068",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2026年10月成交了多少笔订单",
+   "sql": "SELECT COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2026-10-01' AND order_date < '2026-11-01'"
+  },
+  {
+   "id": "Q069",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "最近30天（截至2026-11-10）的GMV",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2026-10-12' AND order_date <= '2026-11-10 23:59:59'"
+  },
+  {
+   "id": "Q070",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "2025年春节假期（1月28日至2月4日）的GMV",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND DATE(order_date) BETWEEN '2025-01-28' AND '2025-02-04'"
+  },
+  {
+   "id": "Q071",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "按计划结算日期统计每月结算净额趋势",
+   "sql": "SELECT DATE_FORMAT(s.settle_date, '%Y-%m') AS settle_month,\n       ROUND(SUM(s.settlement_amount), 2) AS settlement_net\n  FROM fact_settlement s\n GROUP BY settle_month\n ORDER BY settle_month ASC"
+  },
+  {
+   "id": "Q072",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "按计划结算日期统计每月平台佣金趋势",
+   "sql": "SELECT DATE_FORMAT(s.settle_date, '%Y-%m') AS settle_month,\n       ROUND(SUM(s.commission_amount), 2) AS commission_total\n  FROM fact_settlement s\n GROUP BY settle_month\n ORDER BY settle_month ASC"
+  },
+  {
+   "id": "Q073",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每月已退款订单数",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month,\n       COUNT(DISTINCT o.order_id) AS refund_cnt\n  FROM fact_orders o\n WHERE o.order_status = 5\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q074",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "各平台2025年的GMV",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01'\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q075",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "各平台2026年的GMV",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND o.order_date >= '2026-01-01' AND o.order_date < '2027-01-01'\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q076",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "每月的商品销量（按明细统计）",
+   "sql": "SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS stat_month, SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_month\n ORDER BY stat_month ASC"
+  },
+  {
+   "id": "Q077",
+   "family": "时间",
+   "difficulty": "难",
+   "question": "订单量最多的季度是哪个",
+   "sql": "SELECT CONCAT(YEAR(o.order_date), '-Q', QUARTER(o.order_date)) AS stat_quarter,\n       COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY stat_quarter\n ORDER BY order_cnt DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q078",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2025年上半年的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2025-01-01' AND order_date < '2025-07-01'"
+  },
+  {
+   "id": "Q079",
+   "family": "时间",
+   "difficulty": "中",
+   "question": "订单量最多的10天是哪些",
+   "sql": "SELECT DATE(order_date) AS order_day, COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n GROUP BY DATE(order_date)\n ORDER BY order_cnt DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q080",
+   "family": "时间",
+   "difficulty": "易",
+   "question": "2026年3月的GMV是多少",
+   "sql": "SELECT ROUND(SUM(payment_amount), 2) AS gmv\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n   AND order_date >= '2026-03-01' AND order_date < '2026-04-01'"
+  },
+  {
+   "id": "Q081",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "销售额Top10的商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q082",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "销售额Top5的商品是哪些",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q083",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "销量Top10的商品",
+   "sql": "SELECT pr.product_name, SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_qty DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q084",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "销售额最高的商品叫什么",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q085",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "卖得最多的商品（按件数）是哪个",
+   "sql": "SELECT pr.product_name, SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_qty DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q086",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "各一级类目的GMV",
+   "sql": "SELECT c1.category_name, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n  JOIN dim_category c1 ON c1.category_id = c2.parent_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c1.category_id, c1.category_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q087",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "各一级类目GMV占比（百分比）",
+   "sql": "SELECT c1.category_name,\n       ROUND(100 * SUM(i.total_amount) /\n             NULLIF((SELECT SUM(i2.total_amount)\n                       FROM fact_order_items i2\n                       JOIN fact_orders o2 ON o2.order_id = i2.order_id\n                      WHERE o2.order_status IN (1, 2, 3, 5)), 0), 2) AS gmv_pct\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n  JOIN dim_category c1 ON c1.category_id = c2.parent_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c1.category_id, c1.category_name\n ORDER BY gmv_pct DESC"
+  },
+  {
+   "id": "Q088",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "二级类目销售额Top10",
+   "sql": "SELECT c2.category_name, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c2.category_id, c2.category_name\n ORDER BY gmv DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q089",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "每个一级类目下有多少个二级类目",
+   "sql": "SELECT c1.category_name, COUNT(c2.category_id) AS sub_category_cnt\n  FROM dim_category c1\n  LEFT JOIN dim_category c2 ON c2.parent_id = c1.category_id\n WHERE c1.parent_id = 0\n GROUP BY c1.category_id, c1.category_name\n ORDER BY sub_category_cnt DESC"
+  },
+  {
+   "id": "Q090",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "销售额Top10的品牌",
+   "sql": "SELECT pr.brand, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.brand\n ORDER BY gmv DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q091",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "一共有多少个品牌",
+   "sql": "SELECT COUNT(DISTINCT brand) AS brand_cnt FROM dim_product"
+  },
+  {
+   "id": "Q092",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "销售额前5的品牌",
+   "sql": "SELECT pr.brand, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.brand\n ORDER BY gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q093",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "在售商品有多少个",
+   "sql": "SELECT COUNT(*) AS onsale_cnt FROM dim_product WHERE status = 1"
+  },
+  {
+   "id": "Q094",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "下架商品有多少个",
+   "sql": "SELECT COUNT(*) AS offsale_cnt FROM dim_product WHERE status = 0"
+  },
+  {
+   "id": "Q095",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "在售商品带来的销售额",
+   "sql": "SELECT ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND pr.status = 1"
+  },
+  {
+   "id": "Q096",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "售价500元以上的商品有多少个",
+   "sql": "SELECT COUNT(*) AS high_price_cnt FROM dim_product WHERE unit_price > 500"
+  },
+  {
+   "id": "Q097",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "商品的平均标准售价是多少",
+   "sql": "SELECT ROUND(AVG(unit_price), 2) AS avg_price FROM dim_product"
+  },
+  {
+   "id": "Q098",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "售价100元以下、100-500元、500元以上各有多少商品",
+   "sql": "SELECT CASE WHEN unit_price < 100 THEN '100元以下'\n            WHEN unit_price <= 500 THEN '100-500元'\n            ELSE '500元以上' END AS price_band,\n       COUNT(*) AS product_cnt\n  FROM dim_product\n GROUP BY price_band\n ORDER BY product_cnt DESC"
+  },
+  {
+   "id": "Q099",
+   "family": "商品类目",
+   "difficulty": "难",
+   "question": "各一级类目在四个平台的GMV",
+   "sql": "SELECT c1.category_name, p.platform_name, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n  JOIN dim_category c1 ON c1.category_id = c2.parent_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c1.category_id, c1.category_name, p.platform_id, p.platform_name\n ORDER BY c1.category_name, gmv DESC"
+  },
+  {
+   "id": "Q100",
+   "family": "商品类目",
+   "difficulty": "难",
+   "question": "抖音平台上销售额最高的5个二级类目",
+   "sql": "SELECT c2.category_name, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 4\n GROUP BY c2.category_id, c2.category_name\n ORDER BY gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q101",
+   "family": "商品类目",
+   "difficulty": "难",
+   "question": "退款率最高的10个商品（按退款订单数）",
+   "sql": "SELECT pr.product_name, SUM(o.order_status = 5) AS refund_cnt\n  FROM fact_orders o\n  JOIN fact_order_items i ON i.order_id = o.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY pr.product_id, pr.product_name\n ORDER BY refund_cnt DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q102",
+   "family": "商品类目",
+   "difficulty": "难",
+   "question": "从未产生过退款订单的商品有多少个",
+   "sql": "SELECT COUNT(*) AS no_refund_product_cnt\n  FROM dim_product pr\n WHERE pr.product_id NOT IN (SELECT DISTINCT i.product_id\n                                FROM fact_order_items i\n                                JOIN fact_orders o ON o.order_id = i.order_id\n                               WHERE o.order_status = 5)"
+  },
+  {
+   "id": "Q103",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "2026年上架的商品有多少个",
+   "sql": "SELECT COUNT(*) AS launch_2026_cnt FROM dim_product WHERE launch_date >= '2026-01-01'"
+  },
+  {
+   "id": "Q104",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "2025年上架的商品有多少个",
+   "sql": "SELECT COUNT(*) AS launch_2025_cnt\n  FROM dim_product\n WHERE launch_date >= '2025-01-01' AND launch_date < '2026-01-01'"
+  },
+  {
+   "id": "Q105",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "销量最高的一级类目",
+   "sql": "SELECT c1.category_name, SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n  JOIN dim_category c1 ON c1.category_id = c2.parent_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c1.category_id, c1.category_name\n ORDER BY total_qty DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q106",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "商品数量最多的一级类目",
+   "sql": "SELECT c1.category_name, COUNT(pr.product_id) AS product_cnt\n  FROM dim_category c1\n  LEFT JOIN dim_category c2 ON c2.parent_id = c1.category_id\n  LEFT JOIN dim_product pr ON pr.category_id = c2.category_id\n WHERE c1.parent_id = 0\n GROUP BY c1.category_id, c1.category_name\n ORDER BY product_cnt DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q107",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "四个平台一共卖了多少件商品",
+   "sql": "SELECT SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n WHERE o.order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q108",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "订单明细的总金额是多少",
+   "sql": "SELECT ROUND(SUM(i.total_amount), 2) AS items_total\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n WHERE o.order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q109",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "平均每笔订单包含几件商品",
+   "sql": "SELECT ROUND(SUM(i.quantity) / NULLIF(COUNT(DISTINCT i.order_id), 0), 2) AS avg_qty_per_order\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n WHERE o.order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q110",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "各一级类目的商品销量",
+   "sql": "SELECT c1.category_name, SUM(i.quantity) AS total_qty\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n  JOIN dim_category c1 ON c1.category_id = c2.parent_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c1.category_id, c1.category_name\n ORDER BY total_qty DESC"
+  },
+  {
+   "id": "Q111",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "淘宝上销售额最高的5个商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 1\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q112",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "京东上销售额最高的5个商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 2\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q113",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "拼多多上销售额最高的5个商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 3\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q114",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "抖音上销售额最高的5个商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 4\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 5"
+  },
+  {
+   "id": "Q115",
+   "family": "商品类目",
+   "difficulty": "易",
+   "question": "销售额最高的商品一共卖了多少钱",
+   "sql": "SELECT ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n WHERE o.order_status IN (1, 2, 3, 5)\n   AND i.product_id = (SELECT i2.product_id\n                         FROM fact_order_items i2\n                         JOIN fact_orders o2 ON o2.order_id = i2.order_id\n                        WHERE o2.order_status IN (1, 2, 3, 5)\n                        GROUP BY i2.product_id\n                        ORDER BY SUM(i2.total_amount) DESC\n                        LIMIT 1)"
+  },
+  {
+   "id": "Q116",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "销售额Top10商品的销售额合计",
+   "sql": "SELECT ROUND(SUM(t.total_gmv), 2) AS top10_gmv\n  FROM (SELECT pr.product_id, SUM(i.total_amount) AS total_gmv\n          FROM fact_order_items i\n          JOIN fact_orders o ON o.order_id = i.order_id\n          JOIN dim_product pr ON pr.product_id = i.product_id\n         WHERE o.order_status IN (1, 2, 3, 5)\n         GROUP BY pr.product_id\n         ORDER BY total_gmv DESC\n         LIMIT 10) t"
+  },
+  {
+   "id": "Q117",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "各店铺的GMV",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q118",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "各店铺的订单量",
+   "sql": "SELECT s.store_name, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY s.store_id, s.store_name\n ORDER BY order_cnt DESC"
+  },
+  {
+   "id": "Q119",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "淘宝上GMV最高的店铺",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 1\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q120",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "京东上GMV最高的店铺",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 2\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q121",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "拼多多上GMV最高的店铺",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 3\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q122",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "抖音上GMV最高的店铺",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 4\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q123",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "各店铺类型的GMV（自营/旗舰/专营）",
+   "sql": "SELECT CASE s.store_type WHEN 1 THEN '自营店' WHEN 2 THEN '旗舰店' WHEN 3 THEN '专营店' END AS store_type_name,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY s.store_type\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q124",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "各类型店铺分别有多少家",
+   "sql": "SELECT CASE store_type WHEN 1 THEN '自营店' WHEN 2 THEN '旗舰店' WHEN 3 THEN '专营店' END AS store_type_name,\n       COUNT(*) AS store_cnt\n  FROM dim_store\n GROUP BY store_type\n ORDER BY store_cnt DESC"
+  },
+  {
+   "id": "Q125",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "旗舰店的GMV是多少",
+   "sql": "SELECT ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5) AND s.store_type = 2"
+  },
+  {
+   "id": "Q126",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "平台佣金总额是多少",
+   "sql": "SELECT ROUND(SUM(commission_amount), 2) AS commission_total FROM fact_settlement"
+  },
+  {
+   "id": "Q127",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "结算净额总额是多少",
+   "sql": "SELECT ROUND(SUM(settlement_amount), 2) AS settlement_net_total FROM fact_settlement"
+  },
+  {
+   "id": "Q128",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "退款金额总额是多少",
+   "sql": "SELECT ROUND(SUM(refund_amount), 2) AS refund_total FROM fact_settlement"
+  },
+  {
+   "id": "Q129",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "待结算（结算状态0）的金额有多少",
+   "sql": "SELECT ROUND(SUM(gross_amount), 2) AS pending_amount\n  FROM fact_settlement\n WHERE settlement_status = 0"
+  },
+  {
+   "id": "Q130",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "已结算（结算状态1）有多少笔",
+   "sql": "SELECT COUNT(*) AS settled_cnt FROM fact_settlement WHERE settlement_status = 1"
+  },
+  {
+   "id": "Q131",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "被扣回（结算状态2）的金额有多少",
+   "sql": "SELECT ROUND(SUM(gross_amount), 2) AS clawback_amount\n  FROM fact_settlement\n WHERE settlement_status = 2"
+  },
+  {
+   "id": "Q132",
+   "family": "店铺结算",
+   "difficulty": "难",
+   "question": "结算净额为负的订单有多少笔",
+   "sql": "SELECT COUNT(*) AS negative_net_cnt\n  FROM fact_settlement\n WHERE settlement_amount < 0"
+  },
+  {
+   "id": "Q133",
+   "family": "店铺结算",
+   "difficulty": "难",
+   "question": "保证金金额最高的店铺是哪家",
+   "sql": "SELECT store_name, deposit_amount\n  FROM dim_store\n ORDER BY deposit_amount DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q134",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "所有店铺的保证金合计是多少",
+   "sql": "SELECT ROUND(SUM(deposit_amount), 2) AS deposit_total FROM dim_store"
+  },
+  {
+   "id": "Q135",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "店铺的平均结算账期是多少天",
+   "sql": "SELECT ROUND(AVG(settlement_cycle_days), 2) AS avg_cycle_days FROM dim_store"
+  },
+  {
+   "id": "Q136",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "结算账期最短（打款最快）的店铺是哪家",
+   "sql": "SELECT store_name, settlement_cycle_days\n  FROM dim_store\n ORDER BY settlement_cycle_days ASC\n LIMIT 1"
+  },
+  {
+   "id": "Q137",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "按计划结算日期统计每月计划结算金额",
+   "sql": "SELECT DATE_FORMAT(settle_date, '%Y-%m') AS settle_month,\n       ROUND(SUM(settlement_amount), 2) AS settlement_net\n  FROM fact_settlement\n GROUP BY settle_month\n ORDER BY settle_month ASC"
+  },
+  {
+   "id": "Q138",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "2026年每月计划结算的结算基数",
+   "sql": "SELECT DATE_FORMAT(settle_date, '%Y-%m') AS settle_month,\n       ROUND(SUM(gross_amount), 2) AS gross_total\n  FROM fact_settlement\n WHERE settle_date >= '2026-01-01' AND settle_date < '2027-01-01'\n GROUP BY settle_month\n ORDER BY settle_month ASC"
+  },
+  {
+   "id": "Q139",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "各店铺的结算净额",
+   "sql": "SELECT s.store_name, ROUND(SUM(t.settlement_amount), 2) AS settlement_net\n  FROM fact_settlement t\n  JOIN dim_store s ON s.store_id = t.store_id\n GROUP BY s.store_id, s.store_name\n ORDER BY settlement_net DESC"
+  },
+  {
+   "id": "Q140",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "各店铺被收取的佣金",
+   "sql": "SELECT s.store_name, ROUND(SUM(t.commission_amount), 2) AS commission_total\n  FROM fact_settlement t\n  JOIN dim_store s ON s.store_id = t.store_id\n GROUP BY s.store_id, s.store_name\n ORDER BY commission_total DESC"
+  },
+  {
+   "id": "Q141",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "营业中的店铺有多少家",
+   "sql": "SELECT COUNT(*) AS open_store_cnt FROM dim_store WHERE status = 1"
+  },
+  {
+   "id": "Q142",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "已关闭的店铺有多少家",
+   "sql": "SELECT COUNT(*) AS closed_store_cnt FROM dim_store WHERE status = 0"
+  },
+  {
+   "id": "Q143",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "2025年以后开店的店铺有哪些",
+   "sql": "SELECT store_name, open_date\n  FROM dim_store\n WHERE open_date >= '2025-01-01'\n ORDER BY open_date ASC"
+  },
+  {
+   "id": "Q144",
+   "family": "店铺结算",
+   "difficulty": "中",
+   "question": "结算状态的笔数分布",
+   "sql": "SELECT settlement_status, COUNT(*) AS settlement_cnt\n  FROM fact_settlement\n GROUP BY settlement_status\n ORDER BY settlement_status ASC"
+  },
+  {
+   "id": "Q145",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "GMV最高的店铺是哪家",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q146",
+   "family": "店铺结算",
+   "difficulty": "易",
+   "question": "GMV最低的店铺是哪家",
+   "sql": "SELECT s.store_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_store s ON s.store_id = o.store_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY s.store_id, s.store_name\n ORDER BY gmv ASC\n LIMIT 1"
+  },
+  {
+   "id": "Q147",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "淘宝上销售额最高的商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 1\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q148",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "京东上销售额最高的商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 2\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q149",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "拼多多上销售额最高的商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 3\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q150",
+   "family": "商品类目",
+   "difficulty": "中",
+   "question": "抖音上销售额最高的商品",
+   "sql": "SELECT pr.product_name, ROUND(SUM(i.total_amount), 2) AS total_gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n WHERE o.order_status IN (1, 2, 3, 5) AND o.platform_id = 4\n GROUP BY pr.product_id, pr.product_name\n ORDER BY total_gmv DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q151",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "一共有多少个客户",
+   "sql": "SELECT COUNT(*) AS customer_cnt FROM dim_customer"
+  },
+  {
+   "id": "Q152",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "各会员等级的客户数",
+   "sql": "SELECT CASE member_level WHEN 0 THEN '普通会员' WHEN 1 THEN '青铜会员' WHEN 2 THEN '白银会员'\n            WHEN 3 THEN '黄金会员' WHEN 4 THEN '钻石会员' END AS member_level_name,\n       COUNT(*) AS customer_cnt\n  FROM dim_customer\n GROUP BY member_level\n ORDER BY member_level ASC"
+  },
+  {
+   "id": "Q153",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "钻石会员有多少人",
+   "sql": "SELECT COUNT(*) AS diamond_cnt FROM dim_customer WHERE member_level = 4"
+  },
+  {
+   "id": "Q154",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "黄金会员有多少人",
+   "sql": "SELECT COUNT(*) AS gold_cnt FROM dim_customer WHERE member_level = 3"
+  },
+  {
+   "id": "Q155",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "钻石会员贡献的销售额",
+   "sql": "SELECT ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5) AND c.member_level = 4"
+  },
+  {
+   "id": "Q156",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "各会员等级的客单价",
+   "sql": "SELECT member_level, ROUND(SUM(o.payment_amount) / NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS aov\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY member_level\n ORDER BY member_level ASC"
+  },
+  {
+   "id": "Q157",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "2026年新增了多少客户",
+   "sql": "SELECT COUNT(*) AS new_2026_cnt\n  FROM dim_customer\n WHERE register_date >= '2026-01-01' AND register_date < '2027-01-01'"
+  },
+  {
+   "id": "Q158",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "订单量最多的10个省份",
+   "sql": "SELECT c.province, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c.province\n ORDER BY order_cnt DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q159",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "销售额最高的10个省份",
+   "sql": "SELECT c.province, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c.province\n ORDER BY gmv DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q160",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "广东省有多少笔已支付订单",
+   "sql": "SELECT COUNT(*) AS gd_order_cnt\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5) AND c.province = '广东'"
+  },
+  {
+   "id": "Q161",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "订单量最多的10个城市",
+   "sql": "SELECT c.city, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c.city\n ORDER BY order_cnt DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q162",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "男性和女性客户的订单量各是多少",
+   "sql": "SELECT CASE c.gender WHEN 1 THEN '男' WHEN 2 THEN '女' END AS gender_name,\n       COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5) AND c.gender IN (1, 2)\n GROUP BY c.gender\n ORDER BY c.gender ASC"
+  },
+  {
+   "id": "Q163",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "女性客户订单量占比（百分比）",
+   "sql": "SELECT ROUND(100 * COUNT(DISTINCT CASE WHEN c.gender = 2 THEN o.order_id END) /\n             NULLIF(COUNT(DISTINCT o.order_id), 0), 2) AS female_pct\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q164",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "男性和女性客户的销售额各是多少",
+   "sql": "SELECT CASE c.gender WHEN 1 THEN '男' WHEN 2 THEN '女' END AS gender_name,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5) AND c.gender IN (1, 2)\n GROUP BY c.gender\n ORDER BY c.gender ASC"
+  },
+  {
+   "id": "Q165",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "客户的平均年龄、最大年龄和最小年龄",
+   "sql": "SELECT ROUND(AVG(age), 2) AS avg_age, MAX(age) AS max_age, MIN(age) AS min_age\n  FROM dim_customer"
+  },
+  {
+   "id": "Q166",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "各年龄段（25岁以下、25-34岁、35-44岁、45岁及以上）的客户数",
+   "sql": "SELECT CASE WHEN age < 25 THEN '25岁以下'\n            WHEN age < 35 THEN '25-34岁'\n            WHEN age < 45 THEN '35-44岁'\n            ELSE '45岁及以上' END AS age_band,\n       COUNT(*) AS customer_cnt\n  FROM dim_customer\n GROUP BY age_band\n ORDER BY age_band ASC"
+  },
+  {
+   "id": "Q167",
+   "family": "客户画像",
+   "difficulty": "中",
+   "question": "各年龄段（25岁以下、25-34岁、35-44岁、45岁及以上）客户的销售额",
+   "sql": "SELECT CASE WHEN c.age < 25 THEN '25岁以下'\n            WHEN c.age < 35 THEN '25-34岁'\n            WHEN c.age < 45 THEN '35-44岁'\n            ELSE '45岁及以上' END AS age_band,\n       ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY age_band\n ORDER BY age_band ASC"
+  },
+  {
+   "id": "Q168",
+   "family": "客户画像",
+   "difficulty": "难",
+   "question": "下单最多的10个客户",
+   "sql": "SELECT c.customer_name, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_customer c ON c.customer_id = o.customer_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c.customer_id, c.customer_name\n ORDER BY order_cnt DESC\n LIMIT 10"
+  },
+  {
+   "id": "Q169",
+   "family": "客户画像",
+   "difficulty": "易",
+   "question": "发生过退款订单的客户有多少人",
+   "sql": "SELECT COUNT(DISTINCT o.customer_id) AS refund_customer_cnt\n  FROM fact_orders o\n WHERE o.order_status = 5"
+  },
+  {
+   "id": "Q170",
+   "family": "客户画像",
+   "difficulty": "难",
+   "question": "下单2次及以上的复购客户有多少人",
+   "sql": "SELECT COUNT(*) AS repeat_customer_cnt\n  FROM (SELECT o.customer_id\n          FROM fact_orders o\n         WHERE o.order_status IN (1, 2, 3, 5)\n         GROUP BY o.customer_id\n        HAVING COUNT(DISTINCT o.order_id) >= 2) t"
+  },
+  {
+   "id": "Q171",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "618当天和双11当天哪个GMV高，高多少",
+   "sql": "SELECT ROUND(a.gmv - b.gmv, 2) AS diff_amount, a.gmv AS gmv_618, b.gmv AS gmv_1111\n  FROM (SELECT ROUND(COALESCE(SUM(payment_amount), 0), 2) AS gmv\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5) AND order_date = '2025-06-18') a\n CROSS JOIN (SELECT ROUND(COALESCE(SUM(payment_amount), 0), 2) AS gmv\n               FROM fact_orders\n              WHERE order_status IN (1, 2, 3, 5) AND order_date = '2025-11-11') b"
+  },
+  {
+   "id": "Q172",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "哪个平台结算净额最高",
+   "sql": "SELECT p.platform_name, ROUND(SUM(t.settlement_amount), 2) AS settlement_net\n  FROM fact_settlement t\n  JOIN dim_platform p ON p.platform_id = t.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY settlement_net DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q173",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "平均佣金率最低（扣点最少）的平台是哪家",
+   "sql": "SELECT p.platform_name, ROUND(AVG(t.commission_rate), 4) AS avg_rate\n  FROM fact_settlement t\n  JOIN dim_platform p ON p.platform_id = t.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY avg_rate ASC\n LIMIT 1"
+  },
+  {
+   "id": "Q174",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "客单价最高和最低的平台相差多少元",
+   "sql": "SELECT ROUND(MAX(aov) - MIN(aov), 2) AS aov_diff\n  FROM (SELECT o.platform_id,\n               SUM(o.payment_amount) / NULLIF(COUNT(DISTINCT o.order_id), 0) AS aov\n          FROM fact_orders o\n         WHERE o.order_status IN (1, 2, 3, 5)\n         GROUP BY o.platform_id) t"
+  },
+  {
+   "id": "Q175",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "退款率最高和最低的平台相差多少个百分点",
+   "sql": "SELECT ROUND(MAX(r) - MIN(r), 2) AS refund_gap\n  FROM (SELECT platform_id,\n               100 * SUM(order_status = 5) / NULLIF(COUNT(*), 0) AS r\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY platform_id) t"
+  },
+  {
+   "id": "Q176",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "全平台整体退款率是多少（百分比）",
+   "sql": "SELECT ROUND(100 * SUM(order_status = 5) / NULLIF(COUNT(*), 0), 2) AS refund_rate\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q177",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "全平台订单的平均折扣率是多少",
+   "sql": "SELECT ROUND(100 * SUM(discount_amount) / NULLIF(SUM(total_amount), 0), 2) AS discount_pct\n  FROM fact_orders"
+  },
+  {
+   "id": "Q178",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "GMV排名第二的平台是哪个",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY gmv DESC\n LIMIT 1 OFFSET 1"
+  },
+  {
+   "id": "Q179",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "订单量排名第三的平台是哪个",
+   "sql": "SELECT p.platform_name, COUNT(DISTINCT o.order_id) AS order_cnt\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY order_cnt DESC\n LIMIT 1 OFFSET 2"
+  },
+  {
+   "id": "Q180",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "GMV最低的一级类目是哪个",
+   "sql": "SELECT c1.category_name, ROUND(SUM(i.total_amount), 2) AS gmv\n  FROM fact_order_items i\n  JOIN fact_orders o ON o.order_id = i.order_id\n  JOIN dim_product pr ON pr.product_id = i.product_id\n  JOIN dim_category c2 ON c2.category_id = pr.category_id\n  JOIN dim_category c1 ON c1.category_id = c2.parent_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY c1.category_id, c1.category_name\n ORDER BY gmv ASC\n LIMIT 1"
+  },
+  {
+   "id": "Q181",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "退款率最高和最低的平台分别是谁",
+   "sql": "SELECT p.platform_name,\n       ROUND(100 * SUM(o.order_status = 5) / NULLIF(COUNT(*), 0), 2) AS refund_rate\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\n ORDER BY refund_rate DESC"
+  },
+  {
+   "id": "Q182",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "2026年GMV比2025年多了多少",
+   "sql": "SELECT ROUND(COALESCE(SUM(CASE WHEN order_date >= '2026-01-01' THEN payment_amount END), 0)\n           - COALESCE(SUM(CASE WHEN order_date < '2026-01-01' THEN payment_amount END), 0), 2)\n       AS diff_amount\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q183",
+   "family": "综合",
+   "difficulty": "难",
+   "question": "月度GMV最高和最低的月份相差多少",
+   "sql": "SELECT ROUND(MAX(m.gmv) - MIN(m.gmv), 2) AS month_gap\n  FROM (SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym,\n               SUM(payment_amount) AS gmv\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY DATE_FORMAT(order_date, '%Y-%m')) m"
+  },
+  {
+   "id": "Q184",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "客单价超过300元的平台有几个",
+   "sql": "SELECT COUNT(*) AS platform_cnt\n  FROM (SELECT platform_id,\n               SUM(payment_amount) / NULLIF(COUNT(DISTINCT order_id), 0) AS aov\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY platform_id\n        HAVING aov > 300) t"
+  },
+  {
+   "id": "Q185",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "GMV超过1000万元的平台有哪些",
+   "sql": "SELECT p.platform_name, ROUND(SUM(o.payment_amount), 2) AS gmv\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\nHAVING SUM(o.payment_amount) > 10000000\n ORDER BY gmv DESC"
+  },
+  {
+   "id": "Q186",
+   "family": "综合",
+   "difficulty": "难",
+   "question": "日GMV超过3万元的日期有多少天",
+   "sql": "SELECT COUNT(*) AS day_cnt\n  FROM (SELECT DATE(order_date) AS stat_date, SUM(payment_amount) AS day_gmv\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY stat_date\n        HAVING SUM(payment_amount) > 30000) t"
+  },
+  {
+   "id": "Q187",
+   "family": "综合",
+   "difficulty": "难",
+   "question": "2025年和2026年的退款率哪个更高",
+   "sql": "SELECT y, ROUND(100 * refund_cnt / NULLIF(order_cnt, 0), 2) AS refund_rate\n  FROM (SELECT CASE WHEN order_date < '2026-01-01' THEN 2025 ELSE 2026 END AS y,\n               COUNT(*) AS order_cnt,\n               SUM(order_status = 5) AS refund_cnt\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY CASE WHEN order_date < '2026-01-01' THEN 2025 ELSE 2026 END) t\n ORDER BY refund_rate DESC"
+  },
+  {
+   "id": "Q188",
+   "family": "综合",
+   "difficulty": "易",
+   "question": "佣金率最高和最低的平台分别是谁",
+   "sql": "SELECT platform_name, commission_rate\n  FROM dim_platform\n ORDER BY commission_rate DESC"
+  },
+  {
+   "id": "Q189",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "整体抽成比例（佣金占结算基数的百分比）是多少",
+   "sql": "SELECT ROUND(100 * SUM(commission_amount) / NULLIF(SUM(gross_amount), 0), 2) AS overall_rate\n  FROM fact_settlement"
+  },
+  {
+   "id": "Q190",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "店铺数量最多的平台是哪家",
+   "sql": "SELECT p.platform_name, COUNT(s.store_id) AS store_cnt\n  FROM dim_store s\n  JOIN dim_platform p ON p.platform_id = s.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY store_cnt DESC\n LIMIT 1"
+  },
+  {
+   "id": "Q191",
+   "family": "综合",
+   "difficulty": "易",
+   "question": "各平台实际收取的平均佣金率是多少",
+   "sql": "SELECT p.platform_name, ROUND(AVG(t.commission_rate), 4) AS avg_rate\n  FROM fact_settlement t\n  JOIN dim_platform p ON p.platform_id = t.platform_id\n GROUP BY p.platform_id, p.platform_name\n ORDER BY avg_rate DESC"
+  },
+  {
+   "id": "Q192",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "抖音19-23点的销售额占抖音总销售额的百分比",
+   "sql": "SELECT ROUND(100 * SUM(CASE WHEN HOUR(order_date) BETWEEN 19 AND 23\n                            THEN payment_amount END) / NULLIF(SUM(payment_amount), 0), 2)\n       AS night_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5) AND platform_id = 4"
+  },
+  {
+   "id": "Q193",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "各支付方式的订单量分布",
+   "sql": "SELECT payment_method, COUNT(DISTINCT order_id) AS order_cnt\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)\n GROUP BY payment_method\n ORDER BY order_cnt DESC"
+  },
+  {
+   "id": "Q194",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "货到付款的订单占比是多少（百分比）",
+   "sql": "SELECT ROUND(100 * SUM(payment_method = 4) / NULLIF(COUNT(*), 0), 2) AS cod_pct\n  FROM fact_orders\n WHERE order_status IN (1, 2, 3, 5)"
+  },
+  {
+   "id": "Q195",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "GMV占比超过20%的平台有哪几个",
+   "sql": "SELECT p.platform_name,\n       ROUND(100 * SUM(o.payment_amount) /\n             NULLIF((SELECT SUM(payment_amount) FROM fact_orders\n                      WHERE order_status IN (1, 2, 3, 5)), 0), 2) AS gmv_pct\n  FROM fact_orders o\n  JOIN dim_platform p ON p.platform_id = o.platform_id\n WHERE o.order_status IN (1, 2, 3, 5)\n GROUP BY p.platform_id, p.platform_name\nHAVING SUM(o.payment_amount) >\n       0.2 * (SELECT SUM(payment_amount) FROM fact_orders\n               WHERE order_status IN (1, 2, 3, 5))\n ORDER BY gmv_pct DESC"
+  },
+  {
+   "id": "Q196",
+   "family": "综合",
+   "difficulty": "易",
+   "question": "无需结算（结算状态3）的订单有多少笔",
+   "sql": "SELECT COUNT(*) AS no_settle_cnt FROM fact_orders WHERE settlement_status = 3"
+  },
+  {
+   "id": "Q197",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "待支付（状态0）的订单有多少笔、金额多少",
+   "sql": "SELECT COUNT(*) AS pending_cnt, ROUND(SUM(total_amount), 2) AS pending_amount\n  FROM fact_orders\n WHERE order_status = 0"
+  },
+  {
+   "id": "Q198",
+   "family": "综合",
+   "difficulty": "易",
+   "question": "已取消（状态4）的订单有多少笔",
+   "sql": "SELECT COUNT(*) AS cancelled_cnt FROM fact_orders WHERE order_status = 4"
+  },
+  {
+   "id": "Q199",
+   "family": "综合",
+   "difficulty": "中",
+   "question": "已取消订单的金额占全部订单金额的百分比",
+   "sql": "SELECT ROUND(100 * SUM(CASE WHEN order_status = 4 THEN total_amount END) /\n             NULLIF(SUM(total_amount), 0), 2) AS cancelled_pct\n  FROM fact_orders"
+  },
+  {
+   "id": "Q200",
+   "family": "综合",
+   "difficulty": "难",
+   "question": "客单价超过300元的月份有哪些",
+   "sql": "SELECT ym, ROUND(gmv / NULLIF(order_cnt, 0), 2) AS aov\n  FROM (SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym,\n               SUM(payment_amount) AS gmv,\n               COUNT(DISTINCT order_id) AS order_cnt\n          FROM fact_orders\n         WHERE order_status IN (1, 2, 3, 5)\n         GROUP BY DATE_FORMAT(order_date, '%Y-%m')) t\n HAVING aov > 300\n ORDER BY ym ASC"
+  }
+ ]
+}
