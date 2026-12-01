@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import MessageItem from './MessageItem.vue';
 import { store, sendQuestion } from '../store';
 
@@ -11,15 +11,27 @@ const currentTitle = computed(() => {
   return s ? s.title || '新会话' : '新会话';
 });
 
+const chartsCount = computed(() =>
+  store.messages.reduce((n, m) => n + ((m.charts && m.charts.length) || 0), 0)
+);
+
 function scrollToBottom() {
   nextTick(() => {
     if (listEl.value) listEl.value.scrollTop = listEl.value.scrollHeight;
   });
 }
 
-// 会话切换与新消息时滚到底；流式期间跟随内容增长
+// 会话切换、新消息、图表渲染、窗口尺寸变化时都滚到底
 watch(() => store.currentId, scrollToBottom);
 watch(() => store.messages.length, scrollToBottom);
+watch(chartsCount, scrollToBottom);
+// done 事件后导出按钮（sql 字段）才出现，发送结束时再滚一次
+watch(
+  () => store.sending,
+  (v) => {
+    if (!v) scrollToBottom();
+  }
+);
 watch(
   () => {
     const last = store.messages[store.messages.length - 1];
@@ -27,6 +39,12 @@ watch(
   },
   scrollToBottom
 );
+
+function onWindowResize() {
+  scrollToBottom();
+}
+onMounted(() => window.addEventListener('resize', onWindowResize));
+onUnmounted(() => window.removeEventListener('resize', onWindowResize));
 
 async function onSend() {
   const text = input.value;
@@ -52,7 +70,10 @@ function useSuggestion(s) {
   <main class="chat">
     <header class="chat-head">
       <div class="chat-title">{{ currentTitle }}</div>
-      <div class="chat-badge">MySQL 5.7 · SQL 只读守卫</div>
+      <div class="head-right">
+        <span class="head-meta">76,925 行 · 8 表</span>
+        <span class="chat-badge">MySQL 5.7 · SQL 只读守卫</span>
+      </div>
     </header>
 
     <div ref="listEl" class="msg-list">
@@ -85,19 +106,30 @@ function useSuggestion(s) {
     </div>
 
     <footer class="composer">
-      <textarea
-        v-model="input"
-        rows="2"
-        placeholder="输入经营分析问题，例如：四平台GMV与退款率对比 / 抖音的直播时段分布有什么特点？（Enter 发送，Shift+Enter 换行）"
-        @keydown="onKeydown"
-      ></textarea>
-      <button
-        class="btn-send"
-        :disabled="store.sending || !input.trim()"
-        @click="onSend"
-      >
-        {{ store.sending ? '生成中…' : '发送' }}
-      </button>
+      <div class="composer-shell">
+        <textarea
+          v-model="input"
+          rows="2"
+          placeholder="问一句四平台经营数据，例如：各平台 GMV 对比如何？"
+          @keydown="onKeydown"
+        ></textarea>
+        <div class="composer-row">
+          <span class="composer-hint">Enter 发送 · Shift+Enter 换行</span>
+          <span class="engine-chip">NL2SQL · DeepSeek</span>
+          <button
+            class="btn-send"
+            :disabled="store.sending || !input.trim()"
+            title="发送"
+            @click="onSend"
+          >
+            {{ store.sending ? '⋯' : '↑' }}
+          </button>
+        </div>
+      </div>
+      <div class="status-line">
+        <span>多平台电商交易数据集 · 76,925 行 · 8 表 · 2025-01 ~ 2026-11</span>
+        <span>本地部署 · FastAPI + Vue 3</span>
+      </div>
     </footer>
   </main>
 </template>

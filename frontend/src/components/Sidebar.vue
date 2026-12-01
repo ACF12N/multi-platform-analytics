@@ -3,10 +3,20 @@ import { ref } from 'vue';
 import { store, newSession, selectSession, removeSession, showToast } from '../store';
 import { importOrders } from '../api';
 
-function formatTime(s) {
+function timeAgo(s) {
   if (!s) return '';
-  const t = String(s).replace('T', ' ');
-  return t.slice(5, 16);
+  const t = new Date(String(s).replace(' ', 'T')).getTime();
+  if (!t) return '';
+  const diff = Date.now() - t;
+  const min = Math.floor(diff / 60000);
+  if (min < 1) return '刚刚';
+  if (min < 60) return `${min}分钟前`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}小时前`;
+  const day = Math.floor(hr / 24);
+  if (day < 30) return `${day}天前`;
+  const d = new Date(t);
+  return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 async function onCreate() {
@@ -47,12 +57,15 @@ async function onFileChange(e) {
 <template>
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-title">多平台电商智能数据分析</div>
-      <div class="brand-sub">NL2SQL · 智能问数</div>
+      <div class="brand-row">
+        <span class="brand-mark">数</span>
+        <span class="brand-title">多平台电商智能数据分析</span>
+      </div>
+      <div class="brand-sub">NL2SQL · 智能问数 · V1.0</div>
     </div>
 
     <button class="btn-new" @click="onCreate">＋ 新建会话</button>
-    <button class="btn-new btn-import" title="上传 CSV 订单数据到数仓" @click="pickFile">⇪ 导入订单 CSV</button>
+    <button class="btn-import" title="上传 CSV 订单数据到数仓" @click="pickFile">⇪ 导入订单 CSV</button>
     <input
       ref="fileInput"
       type="file"
@@ -61,6 +74,7 @@ async function onFileChange(e) {
       @change="onFileChange"
     />
 
+    <div class="nav-label">会话 · {{ store.sessions.length }}</div>
     <nav class="session-list">
       <div
         v-for="s in store.sessions"
@@ -71,25 +85,22 @@ async function onFileChange(e) {
       >
         <div class="session-title">{{ s.title || '新会话' }}</div>
         <div class="session-meta">
-          <span class="session-time">{{ formatTime(s.updated_at) }}</span>
+          <span class="session-time">{{ timeAgo(s.updated_at) }}</span>
           <button class="btn-del" title="删除会话" @click="onDelete($event, s.session_id)">×</button>
         </div>
       </div>
       <div v-if="!store.sessions.length" class="session-empty">暂无会话</div>
     </nav>
 
-    <div class="sidebar-foot">淘宝 / 京东 / 拼多多 / 抖音</div>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <span class="user-avatar">周</span>
+        <div>
+          <div class="user-name">周云峰</div>
+          <div class="user-role">20231048085 · 智23.8</div>
+        </div>
+      </div>
+      <span class="foot-badge">本地</span>
+    </div>
   </aside>
 </template>
-
-<style scoped>
-.btn-import {
-  margin-top: 6px;
-  font-weight: 400;
-  opacity: 0.82;
-  border-style: dashed;
-}
-.btn-import:hover {
-  opacity: 1;
-}
-</style>

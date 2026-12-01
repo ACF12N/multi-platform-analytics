@@ -38,9 +38,6 @@ async function onExport() {
 
 <template>
   <div class="msg" :class="msg.role">
-    <div class="avatar" :class="msg.role">
-      {{ msg.role === 'user' ? '我' : 'AI' }}
-    </div>
     <div class="bubble">
       <template v-if="msg.role === 'user'">
         <span class="user-text">{{ msg.content }}</span>
@@ -64,17 +61,19 @@ async function onExport() {
 
 <style scoped>
 .btn-export {
-  margin-top: 8px;
-  font-size: 12px;
-  padding: 4px 10px;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border: 1px solid #e8e8ea;
+  border-radius: 999px;
   background: #fff;
-  color: #24292f;
+  color: #1f2328;
   cursor: pointer;
+  transition: all 0.15s;
 }
 .btn-export:hover:not(:disabled) {
-  background: #f6f8fa;
+  border-color: #c9cdd4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .btn-export:disabled {
   opacity: 0.6;
