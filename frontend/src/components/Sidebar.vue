@@ -1,5 +1,7 @@
 <script setup>
-import { store, newSession, selectSession, removeSession } from '../store';
+import { ref } from 'vue';
+import { store, newSession, selectSession, removeSession, showToast } from '../store';
+import { importOrders } from '../api';
 
 function formatTime(s) {
   if (!s) return '';
@@ -17,6 +19,29 @@ function onDelete(e, sessionId) {
     removeSession(sessionId);
   }
 }
+
+// ---------- CSV 订单导入 ----------
+const fileInput = ref(null);
+function pickFile() {
+  fileInput.value?.click();
+}
+
+async function onFileChange(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = ''; // 允许重复选择同一文件
+  if (!file) return;
+  try {
+    const body = await importOrders(file);
+    const d = (body && body.data) || {};
+    if (d.failed && !d.imported) {
+      showToast(`导入失败：${d.total} 行全部校验不通过（如 ${(d.errors && d.errors[0] && d.errors[0].reason) || '格式错误'}）`);
+    } else {
+      showToast(`导入完成：新增 ${d.imported} 行，重复 ${d.duplicate} 行，失败 ${d.failed} 行`);
+    }
+  } catch (err) {
+    showToast(`导入失败：${err.message}`);
+  }
+}
 </script>
 
 <template>
@@ -27,6 +52,14 @@ function onDelete(e, sessionId) {
     </div>
 
     <button class="btn-new" @click="onCreate">＋ 新建会话</button>
+    <button class="btn-new btn-import" title="上传 CSV 订单数据到数仓" @click="pickFile">⇪ 导入订单 CSV</button>
+    <input
+      ref="fileInput"
+      type="file"
+      accept=".csv,text/csv"
+      style="display: none"
+      @change="onFileChange"
+    />
 
     <nav class="session-list">
       <div
@@ -48,3 +81,15 @@ function onDelete(e, sessionId) {
     <div class="sidebar-foot">淘宝 / 京东 / 拼多多 / 抖音</div>
   </aside>
 </template>
+
+<style scoped>
+.btn-import {
+  margin-top: 6px;
+  font-weight: 400;
+  opacity: 0.82;
+  border-style: dashed;
+}
+.btn-import:hover {
+  opacity: 1;
+}
+</style>

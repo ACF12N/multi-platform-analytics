@@ -97,17 +97,30 @@ def count_messages(session_id: str) -> int:
     return int(row["c"])
 
 
-def add_message(session_id: str, role: str, content: str, chart_spec: Optional[List[Dict]] = None) -> int:
-    """写入一条消息，返回 message_id。"""
+def add_message(
+    session_id: str,
+    role: str,
+    content: str,
+    chart_spec: Optional[List[Dict]] = None,
+    sql_text: Optional[str] = None,
+) -> int:
+    """写入一条消息，返回 message_id。sql_text 记录最终执行的 SQL（报表导出用）。"""
     spec_json = json.dumps(chart_spec, ensure_ascii=False) if chart_spec else None
     now = _now_str()
     with app_session() as db:
         result = db.execute(
             text(
-                "INSERT INTO ai_analysis_message (session_id, role, content, chart_spec, created_at) "
-                "VALUES (:sid, :role, :content, :spec, :ts)"
+                "INSERT INTO ai_analysis_message (session_id, role, content, chart_spec, sql_text, created_at) "
+                "VALUES (:sid, :role, :content, :spec, :sql, :ts)"
             ),
-            {"sid": session_id, "role": role, "content": content, "spec": spec_json, "ts": now},
+            {
+                "sid": session_id,
+                "role": role,
+                "content": content,
+                "spec": spec_json,
+                "sql": sql_text,
+                "ts": now,
+            },
         )
         message_id = result.lastrowid
         # 刷新会话最近活跃时间
@@ -135,7 +148,7 @@ def list_messages(session_id: str) -> List[Dict[str, Any]]:
     with app_session() as db:
         rows = db.execute(
             text(
-                "SELECT message_id, role, content, chart_spec, created_at "
+                "SELECT message_id, role, content, chart_spec, sql_text, created_at "
                 "FROM ai_analysis_message WHERE session_id = :sid ORDER BY message_id ASC"
             ),
             {"sid": session_id},
@@ -155,6 +168,7 @@ def list_messages(session_id: str) -> List[Dict[str, Any]]:
                 "role": r["role"],
                 "content": r["content"],
                 "chart_spec": spec,
+                "sql": r["sql_text"],
                 "created_at": created.strftime("%Y-%m-%d %H:%M:%S")
                 if isinstance(created, datetime)
                 else str(created),

@@ -45,6 +45,9 @@ class Settings:
     SQL_TIMEOUT_MS = _get_int("SQL_TIMEOUT_MS", 10000)
     SQL_MAX_RETRY = _get_int("SQL_MAX_RETRY", 2)
 
+    # CSV 导入
+    IMPORT_MAX_ROWS = _get_int("IMPORT_MAX_ROWS", 20000)
+
     # Agent
     AGENT_MAX_STEPS = _get_int("AGENT_MAX_STEPS", 6)
     MEMORY_TURNS = _get_int("MEMORY_TURNS", 10)
@@ -67,6 +70,21 @@ class Settings:
             "抖音直播时段的订单占比",
         ],
     )
+
+    @property
+    def dw_write_url(self) -> str:
+        """数仓写连接 URL：复用应用库的管理账号，仅把库名换成数仓。
+
+        读写分离设计：问数链路走只读账号（DW_DB_URL），
+        CSV 导入链路走管理账号（与 APP_DB_URL 同凭据），互不影响。
+        """
+        base, _, query = self.APP_DB_URL.partition("?")
+        head, _, _dbname = base.rpartition("/")
+        return f"{head}/{self._dw_db_name()}" + (f"?{query}" if query else "")
+
+    def _dw_db_name(self) -> str:
+        base = self.DW_DB_URL.partition("?")[0]
+        return base.rpartition("/")[2]
 
     @property
     def llm_key_configured(self) -> bool:

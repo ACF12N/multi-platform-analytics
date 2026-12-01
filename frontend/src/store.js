@@ -41,6 +41,7 @@ function toView(m) {
     role: m.role,
     content: m.content || '',
     charts: Array.isArray(m.chart_spec) ? m.chart_spec : [],
+    sql: m.sql || null,
   };
 }
 
@@ -102,7 +103,10 @@ export async function sendQuestion(text) {
       if (event === 'token') assistant.content += data.text || '';
       else if (event === 'chart') assistant.charts = data.charts || [];
       else if (event === 'error') assistant.error = data.msg || 'AI 服务异常';
-      else if (event === 'done') assistant.message_id = data.message_id;
+      else if (event === 'done') {
+        assistant.message_id = data.message_id;
+        assistant.sql = data.sql || null;
+      }
     });
     if (!assistant.content && !assistant.error) {
       assistant.error = '服务未返回内容，请重试';

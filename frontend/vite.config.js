@@ -10,6 +10,8 @@ export default defineConfig({
     proxy: {
       '/sessions': backend,
       '/suggestions': backend,
+      '/export': backend,
+      '/import': backend,
     },
   },
 });

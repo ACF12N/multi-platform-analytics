@@ -21,6 +21,35 @@ export async function fetchSuggestions() {
   return body.data || [];
 }
 
+/** 导出查询结果为 CSV 并触发浏览器下载，返回文件名。 */
+export async function exportCsv(sql, title) {
+  const res = await fetch('/export/csv', {
+    method: 'POST',
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ sql, title }),
+  });
+  if (!res.ok) throw new Error(await parseDetail(res));
+  const blob = await res.blob();
+  const m = /filename\*=UTF-8''([^;]+)/i.exec(res.headers.get('content-disposition') || '');
+  const filename = m ? decodeURIComponent(m[1]) : '报表.csv';
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return filename;
+}
+
+/** CSV 订单数据导入（multipart）。 */
+export async function importOrders(file) {
+  const form = new FormData();
+  form.append('file', file);
+  return handle(await fetch('/import/orders', { method: 'POST', body: form }));
+}
+
 export async function fetchSessions() {
   const body = await handle(await fetch('/sessions'));
   return body.data || [];

@@ -124,9 +124,12 @@ async def chat_stream(
         if chart_specs:
             yield {"event": "chart", "data": {"charts": chart_specs}}
 
-    # ---------- 助手回答落库（连同图表规格），回填 message_id ----------
+    # ---------- 助手回答落库（连同图表规格与最终 SQL），回填 message_id ----------
+    executed_sql = (
+        ctx.last_result.sql if (ctx.executed and ctx.last_result is not None) else None
+    )
     message_id = await run_in_threadpool(
-        dao.add_message, session_id, "assistant", final_answer, chart_specs or None
+        dao.add_message, session_id, "assistant", final_answer, chart_specs or None, executed_sql
     )
 
     logger.info(
@@ -142,5 +145,7 @@ async def chat_stream(
             "message_id": int(message_id),
             "executed": ctx.executed,
             "failed_attempts": ctx.failed_attempts,
+            # 最终执行的 SQL（评测/导出/调试用；未执行时为 None）
+            "sql": executed_sql,
         },
     }
