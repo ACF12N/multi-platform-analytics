@@ -5,6 +5,7 @@ import * as api from './api';
 export const store = reactive({
   sessions: [],
   suggestions: [],
+  meta: { model: '', base_url: '' },
   currentId: null,
   messages: [], // {message_id?, role, content, charts: [spec], error?}
   loadingMessages: false,
@@ -32,6 +33,14 @@ export async function loadSuggestions() {
     store.suggestions = await api.fetchSuggestions();
   } catch {
     store.suggestions = [];
+  }
+}
+
+export async function loadMeta() {
+  try {
+    store.meta = (await api.fetchMeta()) || {};
+  } catch {
+    /* 静默降级：chip 显示兜底文案 */
   }
 }
 

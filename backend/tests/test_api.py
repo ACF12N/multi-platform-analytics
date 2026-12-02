@@ -12,6 +12,15 @@ def test_health():
     assert r.json()["code"] == 0
 
 
+def test_meta_reports_model():
+    r = client.get("/meta")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["code"] == 0
+    assert body["data"]["model"]
+    assert body["data"]["base_url"].startswith("http")
+
+
 def test_suggestions():
     r = client.get("/suggestions")
     assert r.status_code == 200

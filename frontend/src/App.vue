@@ -2,11 +2,12 @@
 import { onMounted } from 'vue';
 import Sidebar from './components/Sidebar.vue';
 import ChatView from './components/ChatView.vue';
-import { loadSessions, loadSuggestions, store } from './store';
+import { loadSessions, loadSuggestions, loadMeta, store } from './store';
 
 onMounted(() => {
   loadSessions();
   loadSuggestions();
+  loadMeta();
 });
 </script>
 

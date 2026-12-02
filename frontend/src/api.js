@@ -21,6 +21,12 @@ export async function fetchSuggestions() {
   return body.data || [];
 }
 
+/** 运行元信息：当前配置的大模型 agent。 */
+export async function fetchMeta() {
+  const body = await handle(await fetch('/meta'));
+  return body.data || {};
+}
+
 /** 导出查询结果为 CSV 并触发浏览器下载，返回文件名。 */
 export async function exportCsv(sql, title) {
   const res = await fetch('/export/csv', {

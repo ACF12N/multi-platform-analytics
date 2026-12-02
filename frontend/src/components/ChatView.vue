@@ -112,7 +112,7 @@ function useSuggestion(s) {
         ></textarea>
         <div class="composer-row">
           <span class="composer-hint">Enter 发送 · Shift+Enter 换行</span>
-          <span class="engine-chip">NL2SQL · DeepSeek</span>
+          <span class="engine-chip">Agent · {{ store.meta.model || 'DeepSeek' }}</span>
           <button
             class="btn-send"
             :disabled="store.sending || !input.trim()"
