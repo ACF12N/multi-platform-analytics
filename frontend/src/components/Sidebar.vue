@@ -60,7 +60,6 @@ async function onFileChange(e) {
       <div class="brand-row">
         <span class="brand-title">多平台电商智能数据分析</span>
       </div>
-      <div class="brand-sub">NL2SQL · 智能问数 · V1.0</div>
     </div>
 
     <button class="btn-new" @click="onCreate">＋ 新建会话</button>

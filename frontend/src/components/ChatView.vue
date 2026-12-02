@@ -81,9 +81,6 @@ function useSuggestion(s) {
 
       <div v-else-if="!store.messages.length" class="empty">
         <div class="empty-title">问一句，看四平台经营数据</div>
-        <div class="empty-sub">
-          系统基于自然语言生成 SQL，结果来自真实数仓（2025-01 ~ 2026-11，7.7 万行）
-        </div>
         <div class="suggestions">
           <button
             v-for="s in store.suggestions"
@@ -125,10 +122,6 @@ function useSuggestion(s) {
             {{ store.sending ? '⋯' : '↑' }}
           </button>
         </div>
-      </div>
-      <div class="status-line">
-        <span>多平台电商交易数据集 · 76,925 行 · 8 表 · 2025-01 ~ 2026-11</span>
-        <span>本地部署 · FastAPI + Vue 3</span>
       </div>
     </footer>
   </main>

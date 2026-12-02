@@ -88,12 +88,6 @@ body {
   letter-spacing: 0.2px;
 }
 
-.brand-sub {
-  margin-top: 6px;
-  font-size: 11.5px;
-  color: var(--ink3);
-}
-
 .btn-new {
   margin: 14px 14px 8px;
   padding: 8px 12px;
@@ -340,13 +334,6 @@ body {
   font-weight: 600;
   color: var(--ink);
   letter-spacing: 0.3px;
-}
-
-.empty-sub {
-  margin-top: 12px;
-  font-size: 13.5px;
-  color: var(--ink3);
-  line-height: 1.7;
 }
 
 .suggestions {
@@ -681,17 +668,6 @@ body {
 }
 
 /* 底部状态行 */
-.status-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 7px 4px 10px;
-  font-size: 11.5px;
-  color: var(--ink3);
-}
-
 /* ---- Toast ---- */
 .toast {
   position: fixed;
