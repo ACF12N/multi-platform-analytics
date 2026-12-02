@@ -80,7 +80,7 @@ function useSuggestion(s) {
       <div v-if="store.loadingMessages" class="state-tip">加载历史消息…</div>
 
       <div v-else-if="!store.messages.length" class="empty">
-        <div class="empty-title">问一句，看四平台经营数据</div>
+        <div class="empty-title">今天想看点什么数据？</div>
         <div class="suggestions">
           <button
             v-for="s in store.suggestions"
