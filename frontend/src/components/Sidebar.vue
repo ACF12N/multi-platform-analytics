@@ -58,7 +58,6 @@ async function onFileChange(e) {
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-row">
-        <span class="brand-mark">数</span>
         <span class="brand-title">多平台电商智能数据分析</span>
       </div>
       <div class="brand-sub">NL2SQL · 智能问数 · V1.0</div>
@@ -94,7 +93,6 @@ async function onFileChange(e) {
 
     <div class="sidebar-foot">
       <div class="user-chip">
-        <span class="user-avatar">周</span>
         <div>
           <div class="user-name">周云峰</div>
           <div class="user-role">20231048085 · 智23.8</div>
