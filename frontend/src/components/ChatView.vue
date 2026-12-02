@@ -71,8 +71,8 @@ function useSuggestion(s) {
     <header class="chat-head">
       <div class="chat-title">{{ currentTitle }}</div>
       <div class="head-right">
-        <span class="head-meta">76,925 行 · 8 表</span>
-        <span class="chat-badge">MySQL 5.7 · SQL 只读守卫</span>
+        <span class="head-meta">当前数据：76,925 行 · 8 表</span>
+        <span class="chat-badge">MySQL 5.7</span>
       </div>
     </header>
 
@@ -107,12 +107,12 @@ function useSuggestion(s) {
         <textarea
           v-model="input"
           rows="2"
-          placeholder="问一句四平台经营数据，例如：各平台 GMV 对比如何？"
+          placeholder="想查什么数据？例如：各平台 GMV 对比如何？"
           @keydown="onKeydown"
         ></textarea>
         <div class="composer-row">
           <span class="composer-hint">Enter 发送 · Shift+Enter 换行</span>
-          <span class="engine-chip">Agent · {{ store.meta.model || 'DeepSeek' }}</span>
+          <span class="engine-chip">LLM · {{ store.meta.model || 'DeepSeek' }}</span>
           <button
             class="btn-send"
             :disabled="store.sending || !input.trim()"
