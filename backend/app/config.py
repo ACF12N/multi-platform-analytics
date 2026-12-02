@@ -52,9 +52,6 @@ class Settings:
     AGENT_MAX_STEPS = _get_int("AGENT_MAX_STEPS", 6)
     MEMORY_TURNS = _get_int("MEMORY_TURNS", 10)
 
-    # 对外 OpenAI 兼容接口（OPENAPI_KEY 未配置 = 开放访问，配置后要求 Bearer）
-    OPENAPI_KEY = os.getenv("OPENAPI_KEY", "")
-
     # 鉴权（复刻若依：校验 JWT + Redis 登录态）
     AUTH_ENABLED = _get_bool("AUTH_ENABLED", True)
     JWT_SECRET = os.getenv("JWT_SECRET", "")
