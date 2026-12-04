@@ -14,6 +14,7 @@ export default defineConfig({
       '/export': backend,
       '/import': backend,
       '/meta': backend,
+      '/tables': backend,
     },
   },
 });

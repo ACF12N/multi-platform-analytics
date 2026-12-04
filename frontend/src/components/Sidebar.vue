@@ -23,6 +23,23 @@ async function onCreate() {
   await newSession();
 }
 
+// 新建会话时回到对话视图
+function startChat() {
+  store.view = 'chat';
+  onCreate();
+}
+
+// 数据管理 / 对话 视图切换
+function toggleView() {
+  store.view = store.view === 'data' ? 'chat' : 'data';
+}
+
+// 点击会话：回到对话视图并加载
+function pickSession(id) {
+  store.view = 'chat';
+  selectSession(id);
+}
+
 function onDelete(e, sessionId) {
   e.stopPropagation();
   if (window.confirm('确定删除该会话及其全部消息？')) {
@@ -62,8 +79,13 @@ async function onFileChange(e) {
       </div>
     </div>
 
-    <button class="btn-new" @click="onCreate">＋ 新建会话</button>
+    <button class="btn-new" @click="startChat">＋ 新建会话</button>
     <button class="btn-import" title="上传 CSV 订单数据到数仓" @click="pickFile">⇪ 导入订单 CSV</button>
+    <button
+      class="btn-import btn-dview"
+      :title="store.view === 'data' ? '返回对话' : '表清单 / 字段结构 / 分页预览（不经大模型）'"
+      @click="toggleView"
+    >{{ store.view === 'data' ? '← 返回对话' : '▤ 数据管理' }}</button>
     <input
       ref="fileInput"
       type="file"
@@ -79,7 +101,7 @@ async function onFileChange(e) {
         :key="s.session_id"
         class="session-item"
         :class="{ active: s.session_id === store.currentId }"
-        @click="selectSession(s.session_id)"
+        @click="pickSession(s.session_id)"
       >
         <div class="session-title">{{ s.title || '新会话' }}</div>
         <div class="session-meta">
@@ -101,3 +123,9 @@ async function onFileChange(e) {
     </div>
   </aside>
 </template>
+
+<style scoped>
+.btn-dview {
+  margin-top: 6px;
+}
+</style>

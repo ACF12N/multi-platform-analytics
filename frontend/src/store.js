@@ -10,6 +10,7 @@ export const store = reactive({
   messages: [], // {message_id?, role, content, charts: [spec], error?}
   loadingMessages: false,
   sending: false,
+  view: 'chat', // 'chat' 对话 | 'data' 数据管理
   toast: '', // 顶部错误提示
 });
 

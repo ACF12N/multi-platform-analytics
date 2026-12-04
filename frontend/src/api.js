@@ -113,3 +113,21 @@ export async function streamChat(sessionId, question, onEvent) {
     }
   }
 }
+
+// ===== 数据管理（数仓只读直查，不经过大模型）=====
+export async function fetchTables() {
+  const body = await handle(await fetch('/tables'));
+  return body.data;
+}
+
+export async function fetchTableOverview(name) {
+  const body = await handle(await fetch(`/tables/${encodeURIComponent(name)}`));
+  return body.data;
+}
+
+export async function fetchTableRows(name, page, pageSize) {
+  const body = await handle(
+    await fetch(`/tables/${encodeURIComponent(name)}/rows?page=${page}&page_size=${pageSize}`)
+  );
+  return body.data;
+}

@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.routers import chat, exporter, health, importer, sessions
+from app.routers import chat, exporter, health, importer, sessions, warehouse
 
 logging.basicConfig(
     level=logging.INFO,
@@ -44,6 +44,7 @@ def create_app() -> FastAPI:
     app.include_router(chat.router)
     app.include_router(importer.router)
     app.include_router(exporter.router)
+    app.include_router(warehouse.router)
     return app
 
 
