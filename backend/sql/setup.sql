@@ -15,7 +15,8 @@ GRANT SELECT ON `multi_platform_dw`.* TO 'analysis_ro'@'localhost' IDENTIFIED BY
 GRANT SELECT ON `multi_platform_dw`.* TO 'analysis_ro'@'%' IDENTIFIED BY '123456';
 FLUSH PRIVILEGES;
 
--- 3) 应用库两张表（会话/消息）
+-- 3) 应用库两张表（会话/消息）——放应用库 ecommerce_sales，与数仓库隔离，
+--    分析只读账号 analysis_ro 仅授权 multi_platform_dw.*，物理上读不到聊天记录
 USE `ecommerce_sales`;
 
 DROP TABLE IF EXISTS `ai_analysis_message`;
@@ -37,6 +38,7 @@ CREATE TABLE `ai_analysis_message` (
     `role` varchar(10) NOT NULL COMMENT '角色：user / assistant',
     `content` mediumtext NOT NULL COMMENT '消息内容（Markdown）',
     `chart_spec` json NULL COMMENT '图表规格数组（仅 assistant 消息可能存在）',
+    `sql_text` TEXT NULL COMMENT '本次执行的 SQL（仅 assistant 消息）',
     `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     PRIMARY KEY (`message_id`) USING BTREE,
     KEY `idx_message_session` (`session_id`) USING BTREE,

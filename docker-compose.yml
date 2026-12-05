@@ -1,0 +1,54 @@
+# 多平台电商智能数据分析系统 — 一键部署
+# 启动: docker compose up -d --build    停止: docker compose down
+# 访问: http://localhost:8080  (API 直连: http://localhost:8000)
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: mpa-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 初始化按文件名顺序执行: 01 建库建表建只读账号 → 02 数仓 DDL → 03 数仓数据(~11MB)
+      - ./backend/sql/setup.sql:/docker-entrypoint-initdb.d/01_setup.sql:ro
+      - ../multi_platform_dataset/prepared/schema_57.sql:/docker-entrypoint-initdb.d/02_schema.sql:ro
+      - ../multi_platform_dataset/prepared/data_57.sql:/docker-entrypoint-initdb.d/03_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p123456 --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  backend:
+    build: ./backend
+    container_name: mpa-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env        # LLM 密钥等；.env 不打进镜像（见 .dockerignore）
+    environment:              # 容器内数据库地址覆盖 .env 中的 localhost 配置
+      APP_DB_URL: "mysql+pymysql://root:123456@mysql:3306/ecommerce_sales"
+      DW_DB_URL: "mysql+pymysql://analysis_ro:123456@mysql:3306/multi_platform_dw"
+      NO_PROXY: "*"
+      no_proxy: "*"
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: mpa-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql-data:
