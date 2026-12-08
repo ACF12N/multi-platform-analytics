@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Tuple
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from sqlalchemy import text
 
+from app import cleaning
 from app.config import settings
 from app.database import dw_engine, dw_write_engine
 
@@ -134,7 +135,11 @@ def validate_rows(
                 item[col] = _to_dt(v) if v else None
 
             valid.append(item)
-        except (ValueError, InvalidOperation) as exc:
+        except InvalidOperation:
+            failed += 1
+            if len(errors) < MAX_ERRORS:
+                errors.append({"line": line_no, "reason": "金额格式无法解析"})
+        except ValueError as exc:
             failed += 1
             if len(errors) < MAX_ERRORS:
                 errors.append({"line": line_no, "reason": str(exc)})
@@ -159,10 +164,21 @@ async def import_orders(file: UploadFile = File(...)) -> Dict[str, Any]:
     if len(rows) > settings.IMPORT_MAX_ROWS:
         raise HTTPException(400, f"单次最多导入 {settings.IMPORT_MAX_ROWS} 行，当前 {len(rows)} 行")
 
+    rows, clean_report = cleaning.clean_rows(rows)
     try:
         valid, errors, failed = validate_rows(header, rows, load_dim_ids())
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+
+    # 修不了的行 → unknown 清单（离线规则发现的原料，不阻塞导入）
+    for e in errors:
+        idx = e["line"] - 2
+        src = rows[idx] if 0 <= idx < len(rows) else {}
+        clean_report["unknown"].append({
+            "line": e["line"],
+            "reason": e["reason"],
+            "row": {k: v for k, v in src.items() if v not in (None, "")},
+        })
 
     if not valid:
         sample = errors[0]["reason"] if errors else "未知原因"
@@ -186,5 +202,6 @@ async def import_orders(file: UploadFile = File(...)) -> Dict[str, Any]:
             "duplicate": duplicate,
             "failed": failed,
             "errors": errors,
+            "cleaning": clean_report,
         },
     }
