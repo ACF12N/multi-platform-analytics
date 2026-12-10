@@ -60,10 +60,12 @@ async function onFileChange(e) {
   try {
     const body = await importOrders(file);
     const d = (body && body.data) || {};
+    const fixed = (d.cleaning && d.cleaning.repaired && d.cleaning.repaired.length) || 0;
+    const fixedNote = fixed ? `，清洗修复 ${fixed} 行` : '';
     if (d.failed && !d.imported) {
-      showToast(`导入失败：${d.total} 行全部校验不通过（如 ${(d.errors && d.errors[0] && d.errors[0].reason) || '格式错误'}）`);
+      showToast(`导入失败：${d.total} 行全部校验不通过（如 ${(d.errors && d.errors[0] && d.errors[0].reason) || '格式错误'}）${fixedNote}`);
     } else {
-      showToast(`导入完成：新增 ${d.imported} 行，重复 ${d.duplicate} 行，失败 ${d.failed} 行`);
+      showToast(`导入完成：新增 ${d.imported} 行，重复 ${d.duplicate} 行，失败 ${d.failed} 行${fixedNote}`);
     }
   } catch (err) {
     showToast(`导入失败：${err.message}`);
